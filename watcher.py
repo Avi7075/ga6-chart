@@ -67,6 +67,8 @@ def log(*a):
 
 def notify(msg):
     msg = scrub(msg)
+    if os.environ.get("TEST_MODE"):
+        msg = "[TEST] " + msg
     log("NOTIFY:", msg)
     if not NTFY:
         return
@@ -238,6 +240,8 @@ def publish():
 
 def mark_done():
     """Commit DONE.txt so later scheduled runs exit immediately."""
+    if os.environ.get("TEST_MODE"):
+        return  # a test run must never stop the real watcher
     try:
         (REPO_DIR / "DONE.txt").write_text("answered correctly " + time.strftime("%Y-%m-%d %H:%M:%S") + "\n")
         sh("git", "add", "DONE.txt", cwd=REPO_DIR)

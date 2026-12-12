@@ -1,0 +1,17 @@
+<!doctype html><html><body style="font-family:sans-serif">
+<h2>Quarterly revenue explorer</h2>
+<p>Assignment ID: <b id="aid">TEST-7Q2</b></p>
+<canvas id="c" width="900" height="420" style="border:1px solid #ccc"></canvas>
+<div id="tip" style="position:absolute;background:#222;color:#fff;padding:4px 8px;display:none"></div>
+<p>Y axis: USD thousands. Hover a bar for details.</p>
+<script>
+fetch('data.json').then(r=>r.json()).then(d=>{
+ const cv=document.getElementById('c'),g=cv.getContext('2d'),R=d.series.find(s=>s.id==='r').pts,C=d.series.find(s=>s.id==='c').pts;
+ const max=5000,W=cv.width,H=cv.height,bw=W/R.length;
+ g.fillStyle='#fff';g.fillRect(0,0,W,H);
+ R.forEach((p,i)=>{const h=p.v/max*(H-40);g.fillStyle='#3b82f6';g.fillRect(i*bw+8,H-20-h,bw-16,h);g.fillStyle='#000';g.fillText(p.d,i*bw+bw/2-8,H-6);});
+ g.strokeStyle='#ef4444';g.beginPath();C.forEach((p,i)=>{const y=H-20-p.v/max*(H-40);i?g.lineTo(i*bw+bw/2,y):g.moveTo(i*bw+bw/2,y);});g.stroke();
+ cv.onmousemove=e=>{const i=Math.floor((e.offsetX)/bw),p=R[i];const t=document.getElementById('tip');
+  if(p){t.style.display='block';t.style.left=e.pageX+10+'px';t.style.top=e.pageY+10+'px';t.textContent=p.d+': '+Math.round(p.v)+'k';}else t.style.display='none';};
+});
+</script></body></html>

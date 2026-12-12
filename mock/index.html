@@ -1,0 +1,14 @@
+<!doctype html><html><body><main>
+<h1>MOCK GA6 (test only)</h1>
+<p id="q-night-chart-server-status" role="status">No chart currently available. Best score: 0</p>
+<button onclick="refresh()">Refresh status</button>
+<a id="lnk" style="display:none" href="chart.html?email=test%40ds.study.iitm.ac.in&quizSign=v2.123456.fakesig&questionId=q-night-chart-server">Open your chart</a>
+<div><input type="url" placeholder="https://github.com/user/repo/blob/COMMIT/report.json" id="t">
+<button onclick="sub()">Submit and grade</button></div><div id="res"></div>
+<script>
+const isOpen=location.search.includes('open');
+function refresh(){ if(isOpen){document.getElementById('q-night-chart-server-status').textContent='Chart open for the next 10 minutes. Best score: 0';document.getElementById('lnk').style.display='inline';}}
+window.addEventListener('load',()=>setTimeout(refresh,500));
+function sub(){const v=document.getElementById('t').value.trim();
+ document.getElementById('res').textContent=/^https:\/\/github\.com\/[^\/]+\/[^\/]+\/blob\/[0-9a-f]{40}\/report\.json$/.test(v)?'Correct!':'Incorrect. Try again.';}
+</script></main></body></html>

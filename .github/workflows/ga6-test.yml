@@ -1,0 +1,58 @@
+name: ga6-test
+on:
+  workflow_dispatch:
+concurrency:
+  group: ga6-test
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Install
+        run: |
+          pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+          npm install -g @anthropic-ai/claude-code
+          claude --version
+      - name: Empty login (mock needs none)
+        run: echo '{"cookies":[],"origins":[]}' > state.json
+      - name: Serve mock GA6 + chart
+        run: |
+          nohup python -m http.server 8000 --directory mock > /dev/null 2>&1 &
+          sleep 2
+          curl -s -o /dev/null -w "mock server: %{http_code}\n" "http://localhost:8000/index.html"
+      - name: Run the real watcher against the mock
+        env:
+          TEST_MODE: "1"
+          GA6_URL: http://localhost:8000/index.html?open
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          GH_TOKEN: ${{ github.token }}
+          MAX_MINUTES: "15"
+          AGENT_CMD: claude -p --permission-mode bypassPermissions
+        run: python watcher.py watch
+      - name: Check the published answer
+        run: |
+          git pull --rebase --autostash
+          python - <<'PY'
+          import json
+          exp = {"assignment":"TEST-7Q2","values":{"D01":1934933,"D02":1944150,"D03":2899623,"D04":2679869,"D05":3923155,"D06":4289108,"D07":3173792,"D08":1278762,"D09":2177038,"D10":1637499,"D11":3930596,"D12":1259507}}
+          got = json.load(open("report.json"))
+          ok = got == exp
+          print("RESULT:", "PASS - exact match" if ok else "FAIL")
+          if not ok:
+              print("got:", got)
+          raise SystemExit(0 if ok else 1)
+          PY
+      - name: Make sure nothing secret was committed
+        run: |
+          ! grep -rEl "quizSign|ds\.study\.iitm|sk-ant-" report.json README.md extract.txt
+          echo "no secrets in published files"
