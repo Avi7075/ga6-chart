@@ -1,0 +1,48 @@
+name: ga6-watch
+on:
+  schedule:
+    - cron: "*/30 * * * *"   # keeps a watcher alive; extra runs queue behind the running one
+  workflow_dispatch:
+concurrency:
+  group: ga6-watch
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - name: Already done?
+        id: chk
+        run: |
+          if [ -f DONE.txt ]; then echo "skip=1" >> "$GITHUB_OUTPUT"; else echo "skip=0" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/setup-python@v5
+        if: steps.chk.outputs.skip == '0'
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        if: steps.chk.outputs.skip == '0'
+        with: { node-version: "22" }
+      - name: Install
+        if: steps.chk.outputs.skip == '0'
+        run: |
+          pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+          npm install -g @anthropic-ai/claude-code
+          claude --version
+      - name: Restore GA6 login
+        if: steps.chk.outputs.skip == '0'
+        env:
+          GA6_STATE: ${{ secrets.GA6_STATE }}
+        run: printf '%s' "$GA6_STATE" | base64 -d > state.json
+      - name: Watch GA6
+        if: steps.chk.outputs.skip == '0'
+        env:
+          GA6_URL: https://exam.sanand.workers.dev/tds-2026-09-ga6
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          GH_TOKEN: ${{ github.token }}
+          MAX_MINUTES: "345"
+          AGENT_CMD: claude -p --permission-mode bypassPermissions
+        run: python watcher.py watch

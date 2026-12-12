@@ -1,0 +1,7 @@
+# NEVER commit these - they contain your GA6 login / signed chart link
+state.json
+state.b64
+job/
+profile/
+.env
+__pycache__/
