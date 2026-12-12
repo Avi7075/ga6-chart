@@ -1,0 +1,10 @@
+Read net/001__data_json.txt (skip the first "URL:" line), parse JSON, take series id "r" (Revenue),
+value = round(v*1000) for each point d (D01..D12). Values are USD thousands. Ignore series "c" (costs).
+Code:
+python3 -I -c "
+import json
+t=open('net/001__data_json.txt').read()
+d=json.loads(t[t.index('{'):])
+r=[s for s in d['series'] if s['id']=='r'][0]['pts']
+print(json.dumps({'assignment':'TEST-7Q2','values':{p['d']:round(p['v']*1000) for p in r}}))
+"

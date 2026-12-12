@@ -1,1 +1,1 @@
-# ga6-chart
+Quarterly revenue explorer (bar = Revenue, red line = operating costs decoy). Exact data came from the data.json response in net/ (series "r"), in USD thousands, multiplied by 1000 to whole dollars. No estimation from pixels.
