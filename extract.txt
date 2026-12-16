@@ -1,7 +1,4 @@
-Source: inline JS in chart_page.html. `points` array has per-date objects {label, bucket, image}.
-`image` is a base64 PNG (the tooltip) rendering the exact revenue digits.
-Steps:
-1. Regex r'"label":"(D\d+)".*?base64,([A-Za-z0-9+/=]+)' over chart_page.html; base64-decode each to a PNG.
-2. View each PNG and read the 5 digits (values are whole USD, no unit scaling).
-3. Cross-check: bucket*5000 (y = 310 - bucket*13, 65px = 25k) approximates each value within ~3k.
-Assignment ID read from the page text "Assignment ID: ...".
+1. Open chart_page.html. Inline module script holds points[] = {label, bucket, image}; 'bucket' is only a coarse plotting height (decoy).
+2. Exact revenue is a base64 PNG (digits) per point, shown in the tooltip on click/hover.
+3. Decode each PNG (python: re.findall of "label":"(D\d+)".."image":"data:image/png;base64,..." then base64.b64decode) and read the digits visually.
+4. Units: tooltip says USD, whole dollars; no scaling. 12 dates D01..D12 (line chart, one page of 12).
