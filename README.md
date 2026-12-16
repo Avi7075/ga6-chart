@@ -1,3 +1,3 @@
-Line chart "Daily revenue", 12 dates D01-D12. Exact values come from the tooltip PNG digit images embedded in the page's inline JS (decoded and read visually; no pixel estimation from chart.png).
-Each value was cross-checked against its coarse plotting bucket (5k per bucket). Units are whole USD.
-Residual risk: digits were read by eye, so a misread is possible.
+# Daily revenue chart
+Line chart of 12 dates (D01-D12), values in USD. Exact values are rendered as digit images (tooltip PNGs) embedded in the page's inline JS; I decoded the PNGs and read the digits by eye. Each reading was sanity-checked against the coarse `bucket` value (bucket x $5k) and matched.
+No unit conversion needed (whole dollars). Small risk: digits were read visually, not by OCR.
