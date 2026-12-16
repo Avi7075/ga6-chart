@@ -1,3 +1,7 @@
-Source: chart_page.html inline JS holds points=[{label,bucket,image(base64 PNG)}]. Exact revenue is only in the PNG images (digits shown in tooltip, USD); "bucket" is just the plotted height (decoy).
-Steps: regex out label + base64 PNG for each D01..D12, decode to files, upscale and stack them, read digits visually.
-re.findall(r'"label":"(D\d+)","bucket":\d+,"image":"data:image/png;base64,([^"]+)"', html)
+Data source: chart_page.html inline module script, const {type,points}={...}. Each point has label (D01..D12),
+a coarse "bucket" (used only for plot height) and "image": a base64 PNG data URI that renders the exact
+revenue digits (shown in the tooltip, USD, whole dollars). Steps:
+1. Regex  "label":"(D\d+)","bucket":\d+,"image":"data:image/png;base64,([^"]+)"  over chart_page.html.
+2. Base64-decode each into a 96x33 PNG, stack and upscale 4x, read digits visually.
+3. Sanity check: value/5000 roughly matches the bucket for every point.
+Assignment ID is in the page text ("Assignment ID: ...").
