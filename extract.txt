@@ -1,7 +1,7 @@
-Source: inline <script type="module"> in chart_page.html. It defines points=[{label,bucket,image}], where image is a
-base64 PNG of the exact revenue digits (shown in the tooltip). `bucket` is only a coarse height (5k USD per unit).
-Steps:
-1. Regex r'"label":"(D\d+)".*?base64,([A-Za-z0-9+/=]+)' over chart_page.html, base64-decode each to PNG.
-2. Stack the 12 PNGs upscaled (nearest neighbour) into one sheet with Pillow and read the digits visually.
-3. Cross-check each value against bucket*5000 (within one bucket).
-Assignment ID is the text in <code> in the page: 6cbeca039c71ea8cf40c34a7.
+Source: inline JS in chart_page.html: const {type,points}={...}. Each point has label (D01..D12), bucket (coarse bar height), and image (base64 PNG of the exact revenue digits, shown in the tooltip).
+Steps: regex base64 PNGs from chart_page.html, decode with PIL, upscale 4x NEAREST, stack, view and read digits.
+Cross-check: bucket*5000 (axis 25k per 65px, 13px per bucket) is within 5k of each value.
+Code:
+  import re,base64,io; from PIL import Image
+  h=open('chart_page.html').read()
+  ims=[Image.open(io.BytesIO(base64.b64decode(m))) for m in re.findall(r'base64,([^"]+)"',h)]
