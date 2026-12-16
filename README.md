@@ -1,1 +1,3 @@
-Line chart "Daily revenue", 12 dates D01-D12. Exact values are embedded as digit images (tooltip PNGs) in the page's inline JS; I decoded and read them visually (upscaled montage). Each value is consistent with the point's bucket (5k per bucket). Values are whole USD, no unit conversion needed. Same values as attempt 1; the only uncertainty is human/visual reading of digit images.
+Line chart "Daily revenue", 12 dates D01-D12. Exact values are embedded as digit images (tooltip, USD, whole dollars; no unit conversion).
+I decoded the 12 PNGs from the page's inline script and read the digits from an upscaled montage (re-read in this attempt, same as before).
+Every value is consistent with its point's coarse `bucket` (round(value/5000)=bucket). Only risk: a misread digit.
