@@ -1,6 +1,5 @@
-Source: chart_page.html, inline module script, `points` array. Each point has label (D01..D12),
-bucket (coarse height, 1 unit = 5k USD) and image (base64 PNG showing the exact revenue in digits).
 Steps:
-1. python3 -I: regex  "label":"(D\d+)","bucket":\d+,"image":"data:image/png;base64,([^"]+)"  ; base64-decode each to Dn.png.
-2. View each PNG and read the digits (values are whole USD; no unit scaling, axis labels are 25k steps).
-3. Sanity check: each value is within its bucket*5000 +/- 2500 range of the plotted height.
+1. Open chart_page.html (saved copy of the page). Inline module script holds const {type,points} = {...}; each point has label (D01..D12), a coarse "bucket" (plot height, 5k per step) and "image": a base64 PNG of the exact revenue digits (what the tooltip shows).
+2. Decode each base64 PNG (python re + base64) into D01.png..D12.png.
+3. View each image and read the digits. Cross-check: value is approx bucket*5000 (within one bucket).
+Assignment ID is in the page text: "Assignment ID: ...".
