@@ -1,1 +1,3 @@
-Line chart "Daily revenue" with 12 dates (D01-D12). Exact values are embedded as base64 digit images in the page's inline JS, shown in the tooltip, in whole USD. I decoded each image and read the digits. They are consistent with each point's bucket (about 5k per bucket) and the axis (0-100k). No unit conversion was needed. The digits were read visually, so a misread is possible but unlikely. This matches attempt 1.
+Line chart "Daily revenue", 12 points D01-D12. Exact revenue is embedded as digit images (base64 PNG) in the page's inline JS, not as text.
+I decoded each image and read the digits visually (re-checked twice, second pass identical). Values are whole USD; axis 0-100k, no unit scale trap.
+Each value is consistent with its point's bucket height (~5k per bucket). Residual risk: a visual misread of a digit.

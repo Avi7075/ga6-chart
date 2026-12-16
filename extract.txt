@@ -1,4 +1,4 @@
-1. Open chart_page.html. The inline module script has const {type,points}={...}; each point has label (D01..D12), bucket, and image (base64 PNG of the exact revenue digits, shown in the tooltip).
-2. Parse the JSON after "const {type,points}=" with a regex, base64-decode each point's image to PNG (python3 -I), and read the digits from each image.
-3. Cross-check: bucket*5000 (13px per bucket; 65px = 25k on the axis) is approximately each value.
-4. Assignment ID is in the page text "Assignment ID: ...".
+Data source: inline JS in chart_page.html: const {type,points}={...}. Each point has label (D01..D12), bucket (plot height), and
+image = base64 PNG of the exact revenue digits (shown in the tooltip).
+Steps: regex '"label":"(D\d+)","bucket":\d+,"image":"data:image/png;base64,([^"]+)"' over chart_page.html,
+base64-decode each to PNG, view each image and read the digits. Cross-check: y = 310 - bucket*13, axis 65px = 25k (bucket ~ 5k).
