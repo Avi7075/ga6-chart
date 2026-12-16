@@ -1,3 +1,8 @@
-1. chart_page.html inline module script has const {type,points}={...}; each point has label (D01..D12), a coarse "bucket" and an "image" (base64 PNG of the exact revenue digits, shown in the tooltip).
-2. Decode each image with python base64 (regex on "label":"Dxx","bucket":N,"image":"data:image/png;base64,...") and read the digits visually.
-3. Cross-check: bucket*13px height on a 25k-per-65px axis ~ value/5000 for every point.
+Source: inline <script type="module"> in chart_page.html holds {"type":"line","points":[{label,bucket,image}...]}.
+Each point's "image" is a base64 PNG (96x33) showing the exact revenue digits (the tooltip image).
+Steps:
+1. Regex  "label":"(D\d+)","bucket":\d+,"image":"data:image/png;base64,([^"]+)"  over chart_page.html.
+2. Base64-decode each to D01.png..D12.png (written to /tmp/imgs).
+3. View each image and read the digits.
+4. Sanity check: bucket*5000 (13px per bucket, 65px per 25k on axis) approximates each value.
+Units: whole US dollars (tooltip says "USD"); no conversion.
