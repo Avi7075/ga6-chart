@@ -1,3 +1,6 @@
-chart_page.html inline module script has const {type,points}={...}; each point has label (D01..D12), a coarse bucket, and an "image" data-URI PNG showing the exact revenue digits (USD).
-Steps: regex '"label":"(D\d+)","bucket":\d+,"image":"data:image/png;base64,([^"]+)"', base64-decode each PNG, composite on white, upscale 4x, read digits visually.
-Bucket check: y=310-bucket*13, axis 65px = 25k, so bucket ~ value/5000 (consistent with the digits).
+Source: inline <script type="module"> in chart_page.html holds points=[{label,bucket,image(data:image/png base64)}].
+Each image is a rendering of the exact whole-dollar revenue digits (the tooltip shows it). Steps:
+1. Regex-extract label + base64 PNG for D01..D12 and decode to PNG files (python re + base64).
+2. Upscale/tile the PNGs and read the digits visually.
+3. Cross-check against "bucket" (bucket*5000 ~ value): all 12 agree within one bucket.
+Assignment ID read from page text "Assignment ID: ...".

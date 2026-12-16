@@ -1,1 +1,2 @@
-Line chart "Daily revenue", 12 points D01-D12. Exact whole-dollar values are rendered as digit PNGs embedded in the page source (shown in the tooltip on hover); I decoded and read those images. Values are in USD (no unit scaling). Coarse bucket heights agree with the values. Read visually from upscaled images; digits were clear, so uncertainty is low.
+Daily revenue line chart (D01-D12, USD, 12 points, no unit scaling).
+Exact values are not in numeric form; the page embeds PNG images of the digits per point (shown in the tooltip). I decoded these from the page source and read the digits. Cross-checked against the coarse "bucket" heights (bucket*5k), all consistent. Digits were read by eye from upscaled images, so a small chance of misreading remains.
