@@ -1,4 +1,5 @@
-Daily revenue line chart, 12 points (D01-D12). Exact values come from the per-point tooltip
-images (digit PNGs embedded in the page script), not from the coarse "bucket" heights or axis
-(25k ticks). Values are whole USD; read by eye from each decoded PNG, and they match the
-previous attempt. No estimation from chart pixels.
+Chart: "Daily revenue" line chart, 12 dates D01-D12. Exact values are not in text/JSON; the page embeds
+each value as a small PNG of digits (shown in the tooltip). I decoded the PNGs and rendered them as ASCII art
+to read the digits (more reliable than reading by eye). Values are whole dollars, no unit conversion.
+The "bucket" field only sets point height and was not used. Result is identical to the previous attempt's values.
+Residual uncertainty: digits read from ASCII art by me, not OCR.

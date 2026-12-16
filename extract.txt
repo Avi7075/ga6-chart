@@ -1,6 +1,5 @@
-Source: chart_page.html inline module script. Each point has {label, bucket, image}; the
-"image" is a base64 PNG data URI that renders the exact revenue in digits (the tooltip shown
-on hover/select). "bucket" is only a coarse pixel height (decoy). Steps:
-1. Regex-extract label + base64 PNG for D01..D12 from chart_page.html and decode to PNGs.
-2. Read the digits in each PNG (visually), values are whole USD (no unit scaling).
-Assignment ID read from the page text "Assignment ID: ...".
+Source: inline JS in chart_page.html: const {type,points}={...}. Each point has label (D01..D12),
+a "bucket" (only controls the plotted y position; a decoy, not the revenue) and "image"
+(base64 PNG, 96x33, 3x-scaled pixel-font digits) which is what the tooltip shows as the exact value.
+Steps: regex out label+image, base64-decode, decompress PNG (zlib, filter types), sample every 3rd
+pixel, print as ASCII art, read the 5 digits of each image.
