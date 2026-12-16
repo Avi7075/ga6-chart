@@ -1,5 +1,6 @@
-1. Open chart_page.html. Inline module script has const {type,points}={...}; each point has label (D01..D12), a coarse bucket, and an "image" data-URI PNG that the tooltip shows (exact revenue as digits).
-2. Decode each base64 PNG (python re + base64) to a file, view each image, and read the digits.
-3. Cross-check: value/5000 floor roughly equals bucket for every point.
-4. Assignment ID is in the page text "Assignment ID: ...".
-No Playwright needed; type is "line" so all 12 points are in one view.
+Source: net/000__questionData.txt (inline JSON in the page: {"type":"line","points":[{label,bucket,image(base64 PNG)}...]}).
+Revenue is not stored as numbers; each point has a base64 PNG of the exact value (shown in the tooltip).
+Steps:
+1. Regex  "label":"(D\d+)","bucket":(\d+),"image":"data:image/png;base64,([^"]+)"  and base64-decode each image to a PNG.
+2. View each 96x33 PNG and read the digits.
+3. Sanity check: value/5000 is roughly the bucket field (e.g. D06 32964 -> bucket 7).
