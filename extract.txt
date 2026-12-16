@@ -1,4 +1,9 @@
-1. Open chart_page.html (saved render). Inline JS defines points=[{label:"D01",bucket,image:"data:image/png;base64,..."},...].
-2. Each point's exact revenue (whole USD) is only given as a base64 PNG of digits (the tooltip image).
-3. Decode each PNG with python (re.finditer on '"label":"(D\d+)".*?base64,(...)' + base64.b64decode) and read the digits visually.
-4. Cross-check against the coarse "bucket" field (y = 310 - bucket*13, axis 25k per 65px => ~5k per bucket): all consistent.
+Source: inline JS in chart_page.html: const {type,points}={...}. Each point has label (D01..D12),
+a coarse "bucket" (y-position only, ~5k USD per bucket) and an "image" data-URI PNG that shows the
+exact whole-dollar revenue as digits (this is what the tooltip displays).
+Steps:
+1. Regex-extract label + base64 PNG for each point:
+   re.findall(r'"label":"(D\d+)","bucket":\d+,"image":"data:image/png;base64,([^"]+)"', html)
+2. Decode and save each as PNG; view each image and read the 5 digits.
+3. Sanity check: each value ~ bucket*5000 (all 12 agree within ~3k).
+No unit scaling needed (values are USD).

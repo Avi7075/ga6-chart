@@ -1,1 +1,6 @@
-Line chart "Daily revenue", 12 dates D01-D12. Exact values come from the tooltip PNG images (digits) embedded in the page's inline JS; decoded and read visually. Values are whole USD, no unit conversion needed. Cross-checked with the bucket heights (~5k per bucket). Re-verified in attempt 3; identical to the earlier values.
+# Daily revenue chart (line, D01-D12)
+Assignment ID 6cbeca039c71ea8cf40c34a7.
+Exact values are not in the data as numbers; the page embeds each point's exact revenue as a small
+digit PNG (shown in the tooltip). I decoded the 12 embedded images from the page source and read the
+digits by eye (no OCR available). Cross-checked against each point's `bucket` (about 5k USD per bucket): all consistent.
+Values are whole USD, no unit conversion. Small risk: manual digit-reading errors.
