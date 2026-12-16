@@ -1,5 +1,1 @@
-# Daily revenue line chart (D01-D12)
-Assignment ID: 6cbeca039c71ea8cf40c34a7.
-Exact values are embedded as digit-rendering PNGs in the page's inline JS (one per point, shown in the tooltip).
-I decoded them, upscaled them and read the digits by eye (no OCR). All values are whole USD, no unit conversion.
-Each value is consistent with the point's coarse `bucket` (about bucket*5000). Uncertainty: small chance of a misread digit; the digits were clear at 4x.
+Daily revenue line chart, 12 points (D01-D12). Exact values are encoded as digit images in each point's tooltip PNG (inline JS). I decoded and upscaled them and read digits by eye (re-verified in this attempt; matches attempt 1). Each value is consistent with the coarse `bucket` height (bucket*5000). Whole USD, no unit conversion. Residual risk: a digit misread, though the glyphs were clear.

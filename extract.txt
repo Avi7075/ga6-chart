@@ -1,8 +1,4 @@
-Source: inline JS in chart_page.html: const {type,points}={...}. Each point has label (D01..D12),
-a coarse "bucket", and a base64 PNG ("image") that renders the exact revenue as digits.
-Steps:
-1. Regex '"label":"(D\d+)","bucket":\d+,"image":"data:image/png;base64,([^"]+)"' over chart_page.html,
-   base64-decode each into DXX.png (96x33 px).
-2. Upscale 4x with Pillow (Image.resize LANCZOS), tile into a montage, read digits visually.
-3. Sanity check: value is within ~1 bucket of bucket*5000 (axis: 25k per 65px, 13px per bucket).
-Values are whole USD, no unit scaling.
+1. Open chart_page.html; inline JS holds points[] = {label, bucket, image(data URI PNG)}.
+2. Each PNG renders the exact revenue as pixel digits. Decode with Python (re + base64 + PIL), upscale 4x with NEAREST, stack vertically, and read digits visually.
+3. Cross-check: value ~ bucket*5000 (axis: 13px per 5k; y=310-bucket*13). All 12 agree within 5k.
+Assignment ID is in the page text. Values are whole USD, no unit scaling.
