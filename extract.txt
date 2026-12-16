@@ -1,6 +1,5 @@
-Steps:
-1. Open chart_page.html. The inline module script has a JSON object {type, points:[{label,bucket,image}]}.
-2. Each point's `image` is a base64 PNG of the exact revenue digits (the tooltip shows it).
-3. Decode with python: re.findall(r'"label":"(D\d+)","bucket":\d+,"image":"data:image/png;base64,([^"]+)"', html), base64-decode each to a PNG.
-4. Read the digits in each PNG visually (no OCR available).
-5. Sanity check: bucket*5000 (axis: 65px = 25k, 13px per bucket) is close to each value.
+1. Open chart_page.html. Inline module script has const {type,points} = {...}; each point has label (D01..D12), bucket (pixel-height step, decoy) and image (base64 PNG of the exact revenue digits, same as the tooltip image).
+2. Decode each image:
+   python3 -I -c "import re,base64;h=open('chart_page.html').read();[open('/tmp/img/%s.png'%l,'wb').write(base64.b64decode(b)) for l,b in re.findall(r'\"label\":\"(D\d+)\".*?base64,([A-Za-z0-9+/=]+)',h)]"
+3. Read the digits in each PNG visually (whole USD, no unit scaling).
+4. Cross-check: bucket*5000 approximates each value (y axis 25k per 65px, 13px per bucket).
