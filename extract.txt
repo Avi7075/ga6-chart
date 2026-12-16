@@ -1,10 +1,3 @@
-Read net/001__data_json.txt (skip the first "URL:" line), parse JSON, take series id "r" (Revenue),
-value = round(v*1000) for each point d (D01..D12). Values are USD thousands. Ignore series "c" (costs).
-Code:
-python3 -I -c "
-import json
-t=open('net/001__data_json.txt').read()
-d=json.loads(t[t.index('{'):])
-r=[s for s in d['series'] if s['id']=='r'][0]['pts']
-print(json.dumps({'assignment':'TEST-7Q2','values':{p['d']:round(p['v']*1000) for p in r}}))
-"
+Source: inline JS in chart_page.html: const {type,points}={...}. Each point has label (D01..D12), a coarse "bucket" (drawing height) and an "image" data-URI PNG showing the exact revenue in digits (USD, whole dollars).
+Steps: regex out label + base64 PNG per point with Python (re, base64), write to PNG files, render them enlarged in an HTML page via Playwright screenshot, read digits visually.
+Cross-check: bucket*5000 approx matches each value (25k per 5 buckets).
