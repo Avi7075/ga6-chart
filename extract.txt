@@ -1,3 +1,4 @@
-chart_page.html inlines `const {type,points}={...}`; each point has label (D01..D12), a coarse "bucket" (axis position only) and an "image" (base64 PNG of the exact revenue digits, shown in the tooltip).
-Steps: regex-extract label + base64 image per point, decode to PNG files, view each image and read the digits.
-Cross-check: bucket*13px on a 25k-per-65px axis (=~5k per bucket) agrees with each value.
+Source: chart_page.html inline module script has const {type,points}={...}; each point has label (D01..D12),
+bucket (coarse bar height, 1 unit = 6.5k USD) and image (base64 PNG of the exact revenue in pixel digits).
+Steps: regex the points, base64-decode each PNG, view it and read the 5 digits (values are already whole USD, no unit scaling).
+Cross-checked each value against the bucket (bucket*~5.4k-6.5k roughly) - all consistent.
