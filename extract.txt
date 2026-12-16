@@ -1,6 +1,9 @@
-Source: inline JS in chart_page.html. `points` array has {label, bucket, image}; image is a base64 PNG
-(the tooltip) showing the exact revenue digits in USD. Steps:
-1. Regex r'"label":"(D\d+)","bucket":\d+,"image":"data:image/png;base64,([^"]+)"' over chart_page.html.
-2. Base64-decode each PNG, view it, read the digits (D01..D12).
-3. Cross-check: bucket*5000 approximates the value (y=310-bucket*13, 65px per 25k); all agree within ~5k.
-Values are whole dollars (tooltip says USD; no unit scaling).
+Steps:
+1. Open chart_page.html (saved copy of the rendered page). Inline module script holds
+   const {type,points} = {"type":"line","points":[{label,bucket,image(data:image/png base64)},...]}.
+2. "bucket" is only a coarse axis position (approx 5k per bucket); the exact whole-dollar value is
+   drawn as digits inside each point's base64 PNG (the tooltip image).
+3. Decode each PNG with python (re.findall on '"label":"(D\d+)","bucket":\d+,"image":"data:image/png;base64,([^"]+)"',
+   base64.b64decode, write DXX.png), then read the digits visually from each 96x33 image.
+4. Assignment ID read from the page text "Assignment ID: ...".
+5. Sanity check: value/5000 ~ bucket for every date.
