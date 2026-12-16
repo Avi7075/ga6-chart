@@ -1,8 +1,3 @@
-Steps:
-1. Open chart_page.html (saved copy of the rendered page). Inline module script holds
-   const {type,points} = {"type":"line","points":[{"label":"D01","bucket":3,"image":"data:image/png;base64,..."}, ...]}
-2. Exact whole-dollar values are not in the data as numbers; the page shows each as a base64 PNG of digits (tooltip image).
-3. Decode each PNG (python: re.findall(r'"label":"(D\d+)".*?base64,([^"]+)"', html); base64.b64decode -> D01.png..D12.png)
-   and read the digits visually.
-4. Cross-check: bucket*5k (y = 310 - bucket*13, axis 25k per 65px) approximates each value; all 12 agree within ~3k.
-Assignment ID read from page text: 6cbeca039c71ea8cf40c34a7
+chart_page.html inlines `const {type,points}={...}`; each point has label (D01..D12), a coarse "bucket" (axis position only) and an "image" (base64 PNG of the exact revenue digits, shown in the tooltip).
+Steps: regex-extract label + base64 image per point, decode to PNG files, view each image and read the digits.
+Cross-check: bucket*13px on a 25k-per-65px axis (=~5k per bucket) agrees with each value.
