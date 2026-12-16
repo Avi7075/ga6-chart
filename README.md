@@ -1,4 +1,2 @@
-Daily revenue line chart, 12 dates (D01-D12), values in USD (no unit scaling). Exact values are embedded
-as digit images (tooltip PNGs) in the page's inline JS; I upscaled and read them by eye, and sanity-checked
-against the coarse bucket heights. Only uncertainty: manual digit reading (pixel font was unambiguous).
-Same values as attempt 1.
+Line chart of daily revenue D01-D12 (USD, no unit scaling). Assignment ID 6cbeca039c71ea8cf40c34a7.
+Exact values come from the per-point digit PNGs embedded in the page JS (the tooltip image), read visually after decoding. Checked against the coarse bucket heights (bucket*5000, within one bucket). Digits were read by eye, not by OCR; the pixel font was clear. Values are unchanged from the previous attempt, which re-reading confirmed.

@@ -1,6 +1,3 @@
-Source: inline JS in chart_page.html (module script). Each point has label D01..D12, a coarse "bucket"
-(y = 310 - bucket*13, 5000 USD per bucket) and an "image" data-URI PNG showing the exact whole-dollar
-revenue as pixel digits (shown in the tooltip). Steps:
-1. Regex-extract label + base64 PNG for each point from chart_page.html.
-2. Render them upscaled (nearest-neighbour) in Playwright, screenshot, read digits visually.
-3. Cross-check each value against bucket*5000 (all within one bucket of the value).
+1. Open net/000__questionData.txt (the page HTML). Inline JS has const {type,points}={...} with 12 points: label (D01..D12), coarse bucket, and a base64 PNG of the exact revenue drawn as digits.
+2. Decode each PNG (python base64 -> file), view upscaled, read digits.
+3. Cross-check: each value is within ~1 bucket of bucket*5000 (axis: 13px per 5k). Units are whole USD.
