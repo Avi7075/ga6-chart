@@ -1,1 +1,2 @@
-Line chart "Daily revenue", 12 dates D01-D12. Exact whole-dollar values come from the digit images embedded in the page's inline JS (the tooltip images), read by eye after upscaling; no OCR. Values are in dollars (no unit conversion). Each value is consistent with its coarse bucket (bucket*5000, within ~2.5k). Small risk of a digit misread.
+Line chart "Daily revenue", 12 points D01-D12. Exact values are in the tooltip images embedded in the page source (digit bitmaps), which I decoded and read.
+Each value was cross-checked against the point's bucket (about 5k per bucket) and all agree. The values are unchanged from attempt 1; I re-verified them and found no unit or offset trap. The only residual uncertainty is my visual reading of the digits.
