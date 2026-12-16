@@ -1,6 +1,5 @@
-Source: inline <script type="module"> in chart_page.html holds points=[{label,bucket,image:"data:image/png;base64,..."}].
-Each point's exact value is rendered as a digit PNG (the tooltip image). Steps:
-1. python3 -I: regex r'"label":"(D\d+)","bucket":(\d+),"image":"data:image/png;base64,([^"]+)"' over chart_page.html; base64-decode each to /tmp/d/Dxx.png.
-2. View each PNG (96x33, digits) and transcribe the number.
-3. Cross-check: value/5000 rounds to the point's bucket (bar height) for all 12.
-Values are whole USD already (tooltip says "USD"); no unit conversion.
+1. Open chart_page.html. The inline script holds `points`: [{label, bucket, image(data:image/png base64)}]. Exact revenue is only rendered as a digit image (shown in the tooltip on select).
+2. Decode each base64 PNG, e.g. python:
+   import re,base64
+   for l,b in re.findall(r'"label":"(D\d+)","bucket":\d+,"image":"data:image/png;base64,([^"]+)"',html): open(l+'.png','wb').write(base64.b64decode(b))
+3. View each PNG and read the 5 digits. Cross-check against bucket (~value/5000).
