@@ -1,7 +1,5 @@
-Source: inline JS in chart_page.html: const {type,points}={...}; each point has label (D01..D12), bucket, and
-image = base64 PNG of the exact revenue digits (the tooltip shows this image).
-Steps:
-1. Regex  "label":"(D\d+)","bucket":\d+,"image":"data:image/png;base64,([^"]+)"  over chart_page.html; base64-decode each to Dxx.png.
-2. View each small PNG and read the 5 digits (no OCR available; read visually).
-3. Cross-checked against bucket*5000 (y = 310 - bucket*13, 65px = 25k): all values within ~5k of bucket*5k.
-Assignment ID from the page text "Assignment ID: ...". Axis is linear in k USD, values already whole dollars.
+1. Open chart_page.html; the inline module script has a `points` array: {label:"D01".., bucket:N, image:"data:image/png;base64,..."}.
+2. The exact revenue (whole USD) is only rendered as digits in each point's base64 PNG (shown in the tooltip on hover/click).
+3. Decode each PNG with python (re.findall on label and base64, base64.b64decode), view each image and read the 5 digits.
+4. Cross-check against `bucket` (y = 310 - bucket*13; axis 65px per 25k): all values are consistent with their bucket heights.
+Assignment ID is printed on the page: "Assignment ID: <code>...</code>".
