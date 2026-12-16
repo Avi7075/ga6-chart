@@ -1,8 +1,10 @@
-1. Open chart_page.html (saved render). Inline module script holds const {type,points}={...}; type=line, 12 points D01..D12.
-2. Each point has "bucket" (coarse y position, ~$5k per unit per the axis) and "image": a base64 PNG showing the exact whole-dollar revenue in digits (tooltip content).
-3. Decode with Python:
-   import re,base64
-   for l,b in re.findall(r'"label":"(D\d+)","bucket":\d+,"image":"data:image/png;base64,([^"]+)"',open('chart_page.html').read()):
-       open(l+'.png','wb').write(base64.b64decode(b))
-4. View each PNG and read the digits. Cross-checked each against bucket*5000 (all within ~$2k).
-Assignment ID is in the page text: 6cbeca039c71ea8cf40c34a7.
+Steps:
+1. chart_page.html has inline JS with a `points` array: {label, bucket, image}. `image` is a base64 PNG
+   showing the exact revenue in digits (the tooltip displays this image on click/hover).
+2. Decode each PNG with this script (python3 -I ex.py chart_page.html), writing D01.png..D12.png:
+import re,base64,sys
+h=open(sys.argv[1]).read()
+for l,b in re.findall(r'"label":"(D\d+)","bucket":\d+,"image":"data:image/png;base64,([^"]+)"',h):
+    open(f"/tmp/w/img/{l}.png","wb").write(base64.b64decode(b))
+3. Read the digits in each image visually. Cross-check: `bucket` * 5000 (y = 310 - bucket*13, 65px per 25k)
+   agrees with every value to within ~5k. Values are whole USD (axis "k" is just gridline labels).

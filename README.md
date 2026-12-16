@@ -1,1 +1,6 @@
-Canvas line chart "Daily revenue", 12 dates D01-D12. Exact values are only given as digit images (tooltip PNGs) embedded in the page's inline JS; I decoded and read them visually (re-checked twice, identical to prior attempt). Values are whole USD, no unit scaling. Sanity-checked against each point's coarse `bucket` height. Only uncertainty: human/visual digit reading of the images (no OCR available).
+# Daily revenue chart
+Line chart, 12 dates (D01-D12), assignment ID 6cbeca039c71ea8cf40c34a7.
+Exact values are not in the data as numbers; each point carries a small PNG of its digits (shown in the tooltip).
+I decoded the PNGs from the page's inline JS and read the digits by eye. No pixel estimation of the plot was used.
+Sanity check: each value is within ~5k of the point's `bucket` height on the axis. Units are whole USD, no scaling.
+Uncertainty: digits were read visually; small risk of a misread digit.
