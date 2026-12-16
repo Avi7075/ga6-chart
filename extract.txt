@@ -1,9 +1,5 @@
-Steps:
-1. Open chart_page.html (saved copy of the rendered page). Inline module script holds
-   const {type,points} = {"type":"line","points":[{label,bucket,image(data:image/png base64)},...]}.
-2. "bucket" is only a coarse axis position (approx 5k per bucket); the exact whole-dollar value is
-   drawn as digits inside each point's base64 PNG (the tooltip image).
-3. Decode each PNG with python (re.findall on '"label":"(D\d+)","bucket":\d+,"image":"data:image/png;base64,([^"]+)"',
-   base64.b64decode, write DXX.png), then read the digits visually from each 96x33 image.
-4. Assignment ID read from the page text "Assignment ID: ...".
-5. Sanity check: value/5000 ~ bucket for every date.
+1. Open chart_page.html. Inline module script has const {type,points}={...}; each point has label (D01..D12), a coarse bucket, and an "image" data-URI PNG that the tooltip shows (exact revenue as digits).
+2. Decode each base64 PNG (python re + base64) to a file, view each image, and read the digits.
+3. Cross-check: value/5000 floor roughly equals bucket for every point.
+4. Assignment ID is in the page text "Assignment ID: ...".
+No Playwright needed; type is "line" so all 12 points are in one view.
