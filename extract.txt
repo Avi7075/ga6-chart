@@ -1,8 +1,3 @@
-Source: inline <script type="module"> in chart_page.html (also net/000__questionData.txt).
-It defines points=[{label,bucket,image:"data:image/png;base64,..."}]. Each point's image is a
-pixel-font PNG of the exact revenue in whole dollars (tooltip shows it). Steps:
-1. Regex-extract label and base64 image for each point, decode to D01.png..D12.png:
-   re.findall(r'"label":"(D\d+)","bucket":\d+,"image":"data:image/png;base64,([^"]+)"', html)
-2. Upscale and read the digits visually.
-3. Sanity check: bucket*5k (axis 0-100k, 25k per 65px, 13px per bucket) matches each value approx.
-Assignment ID read from the "Assignment ID:" line on the page.
+Source: inline JS in chart_page.html: const {type,points}={...}. Each point has label (D01..D12), a coarse "bucket" and an "image" (base64 PNG, pixel-font digits showing the exact dollar value).
+Steps: regex 'base64,([A-Za-z0-9+/=]+)' over chart_page.html, decode each PNG in order (D01..D12), upscale 4x (PIL, NEAREST), tile into a sheet, read digits visually.
+Sanity check: bucket*5000 (axis 25k per 65px, 13px per bucket) is within ~5k of each value.

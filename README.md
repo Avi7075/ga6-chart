@@ -1,2 +1,3 @@
-# Daily revenue chart
-Canvas line chart, 12 dates (D01-D12), axis in k (USD). Exact values come from the page's inline JS: each point carries a base64 PNG rendering the exact dollar amount (shown in the tooltip). I decoded the images and read the digits by eye. Each value is consistent with the point's coarse `bucket` height (bucket x ~5k). No pixel estimation of the plot was used. Residual risk: possible misreading of digits, though the images were clear.
+Line chart "Daily revenue", 12 dates D01-D12, USD whole dollars (no unit scaling).
+Exact values come from the per-point PNG images embedded in the page's inline JS (digits rendered as pixel font), decoded, upscaled and read visually. Re-verified in attempt 2; same values as attempt 1.
+Each value is consistent with its coarse bucket height. Only residual risk: a misread digit.
