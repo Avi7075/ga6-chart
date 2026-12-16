@@ -1,9 +1,4 @@
-import re,base64,sys
-s=open(sys.argv[1]).read()
-for l,b in re.findall(r'"label":"(D\d+)","bucket":\d+,"image":"data:image/png;base64,([^"]+)"',s):
-    open(f'/tmp/imgs/{l}.png','wb').write(base64.b64decode(b))
-
-# Steps: run `python3 -I dec.py chart_page.html` (above) to decode the base64 PNG
-# tooltip image embedded for each point in the inline <script> of chart_page.html
-# into /tmp/imgs/Dxx.png; read the digits in each image visually.
-# Cross-check: each value ~= point "bucket" * 5000 (rounded); all 12 agree.
+1. Open chart_page.html. Inline JS holds a `points` array: {label, bucket, image}.
+2. `image` is a base64 PNG of the exact revenue digits (shown in the tooltip on hover/click).
+3. Decode each with Python (re.findall on '"label":"(D\d+)".*?base64,([^"]+)"', base64.b64decode), save as PNGs, read the digits visually.
+4. Cross-check: y = 310 - bucket*13 on a 0-100k axis (65px per 25k), so bucket*5000 ~ value; all 12 values agree.

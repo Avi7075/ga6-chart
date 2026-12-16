@@ -1,4 +1,1 @@
-# Daily revenue chart
-Line chart, 12 points (D01-D12), assignment ID 6cbeca039c71ea8cf40c34a7.
-The exact revenue is not text anywhere; each point in the inline script carries a base64 PNG showing the value in digits (the tooltip image). I decoded the 12 images and read the digits by eye (no OCR). Values are whole USD, no unit scaling.
-Sanity check: every value matches its point's `bucket` field x 5000 within rounding. Remaining risk: a misread digit.
+Line chart "Daily revenue", 12 dates D01-D12. Exact whole-dollar values are rendered as digit images (tooltip) embedded in the page source; I decoded each PNG and read the digits. Values are USD, with no unit scaling. Each value was sanity-checked against the point's bucket (about 5k per bucket). The digits were read by eye, not OCR, so a misread is the only residual uncertainty. The values are identical to attempt 1.
