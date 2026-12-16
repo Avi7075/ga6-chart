@@ -1,6 +1,4 @@
-Source: inline <script type="module"> in chart_page.html. Each point {label,bucket,image} has the exact revenue
-as a base64 PNG of digits (shown in the tooltip, USD, whole dollars).
-Steps (Python, Pillow):
- 1. regex '"image":"data:image/png;base64,([^"]+)"' over chart_page.html -> 12 images, in order D01..D12
- 2. decode, composite on white, upscale 3x, stack into a montage, read the digits.
- 3. Cross-check: round(value/5000) == bucket (chart plots 5k per 13px) for all 12 points.
+Data source: inline JS in chart_page.html (net/000__questionData.txt is the same page). Each point has label, a coarse "bucket" and an "image" (base64 PNG) showing the exact revenue in digits.
+Steps: regex out label + base64 PNG for each of D01..D12, decode to PNG files, upscale/tile them, read digits visually.
+Regex: "label":"(D\d+)","bucket":\d+,"image":"data:image/png;base64,([^"]+)"
+Sanity check: bucket*~5000 USD approximates each value (axis 0-100k, 25k per gridline); all matched.
