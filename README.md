@@ -1,3 +1,2 @@
-Daily revenue line chart (12 points, D01-D12). The tooltip digits are embedded as PNG images in the page source; I decoded them and read the digits from an upscaled montage.
-Values are whole USD (the tooltip says USD, no unit scaling). Bucket values (axis position, 5k per bucket) agree roughly with the read values.
-Uncertainty: digits were read visually (pixel font, clear); no estimation from chart.png.
+# Daily revenue chart
+Canvas line chart, 12 dates (D01-D12), axis in k (USD). Exact values come from the page's inline JS: each point carries a base64 PNG rendering the exact dollar amount (shown in the tooltip). I decoded the images and read the digits by eye. Each value is consistent with the point's coarse `bucket` height (bucket x ~5k). No pixel estimation of the plot was used. Residual risk: possible misreading of digits, though the images were clear.

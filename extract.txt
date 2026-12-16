@@ -1,5 +1,8 @@
-Source: chart_page.html inline module script. const {type,points} = {...} has 12 points, each with label (D01..D12),
-a coarse "bucket" (used for drawing) and an "image" data:image/png (the exact whole-dollar digits shown in the tooltip, USD).
-Steps: regex out label + base64 PNG for each point, decode to PNG files, tile them into a montage, upscale 4x, read digits visually.
-Cross-check: bucket*5k approximates each value on the 0-100k axis (consistent for all 12).
-Code: re.findall(r'"label":"(D\d+)","bucket":\d+,"image":"data:image/png;base64,([^"]+)"', html); base64.b64decode -> PNG.
+Source: inline <script type="module"> in chart_page.html (also net/000__questionData.txt).
+It defines points=[{label,bucket,image:"data:image/png;base64,..."}]. Each point's image is a
+pixel-font PNG of the exact revenue in whole dollars (tooltip shows it). Steps:
+1. Regex-extract label and base64 image for each point, decode to D01.png..D12.png:
+   re.findall(r'"label":"(D\d+)","bucket":\d+,"image":"data:image/png;base64,([^"]+)"', html)
+2. Upscale and read the digits visually.
+3. Sanity check: bucket*5k (axis 0-100k, 25k per 65px, 13px per bucket) matches each value approx.
+Assignment ID read from the "Assignment ID:" line on the page.
