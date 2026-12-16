@@ -1,6 +1,4 @@
-# Daily revenue chart
-Line chart, 12 dates (D01-D12), assignment ID 6cbeca039c71ea8cf40c34a7.
-Exact values are not in the data as numbers; each point carries a small PNG of its digits (shown in the tooltip).
-I decoded the PNGs from the page's inline JS and read the digits by eye. No pixel estimation of the plot was used.
-Sanity check: each value is within ~5k of the point's `bucket` height on the axis. Units are whole USD, no scaling.
-Uncertainty: digits were read visually; small risk of a misread digit.
+Daily revenue line chart, 12 points (D01-D12). Exact values come from the per-point tooltip
+images (digit PNGs embedded in the page script), not from the coarse "bucket" heights or axis
+(25k ticks). Values are whole USD; read by eye from each decoded PNG, and they match the
+previous attempt. No estimation from chart pixels.

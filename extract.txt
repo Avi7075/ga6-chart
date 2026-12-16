@@ -1,10 +1,6 @@
-Steps:
-1. chart_page.html has inline JS with a `points` array: {label, bucket, image}. `image` is a base64 PNG
-   showing the exact revenue in digits (the tooltip displays this image on click/hover).
-2. Decode each PNG with this script (python3 -I ex.py chart_page.html), writing D01.png..D12.png:
-import re,base64,sys
-h=open(sys.argv[1]).read()
-for l,b in re.findall(r'"label":"(D\d+)","bucket":\d+,"image":"data:image/png;base64,([^"]+)"',h):
-    open(f"/tmp/w/img/{l}.png","wb").write(base64.b64decode(b))
-3. Read the digits in each image visually. Cross-check: `bucket` * 5000 (y = 310 - bucket*13, 65px per 25k)
-   agrees with every value to within ~5k. Values are whole USD (axis "k" is just gridline labels).
+Source: chart_page.html inline module script. Each point has {label, bucket, image}; the
+"image" is a base64 PNG data URI that renders the exact revenue in digits (the tooltip shown
+on hover/select). "bucket" is only a coarse pixel height (decoy). Steps:
+1. Regex-extract label + base64 PNG for D01..D12 from chart_page.html and decode to PNGs.
+2. Read the digits in each PNG (visually), values are whole USD (no unit scaling).
+Assignment ID read from the page text "Assignment ID: ...".
