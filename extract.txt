@@ -1,6 +1,5 @@
-Source: inline <script type="module"> in chart_page.html holds {"type":"line","points":[{label,bucket,image(data:image/png base64)}...]}.
-The exact revenue is only shown as a PNG of digits per point (the tooltip image). Steps:
-1. Regex all "label":"Dxx","bucket":N,"image":"data:image/png;base64,..." entries.
-2. Base64-decode each PNG, upscale 4x with PIL (LANCZOS), tile into one image, view and read digits.
-3. Sanity check: each value is within ~5k of bucket*5000 (bucket = coarse height).
-No unit scaling; y axis labels 0-100k linear (j*25k per gridline).
+Data source: chart_page.html inline module script, `points` array: each point has label (D01..D12), bucket, and
+image = base64 PNG of the exact revenue digits (USD, whole dollars; no unit scaling).
+Steps: regex '"label":"(D\d+)","bucket":\d+,"image":"data:image/png;base64,([^"]+)"' over chart_page.html,
+decode each PNG, upscale 3x, and read the digits visually. Cross-checked against bucket
+(y = 310 - bucket*13, axis 25k per 65px => value ~ bucket*5000): all consistent.

@@ -1,2 +1,3 @@
-Daily revenue line chart, 12 points D01-D12, assignment 6cbeca039c71ea8cf40c34a7.
-Exact values are not stored as numbers; each point embeds a PNG of its digits (the tooltip). I decoded, enlarged and read them visually (re-verified on a second attempt, identical readings). Cross-checked against each point's coarse bucket (bucket x 5k). No unit scaling, offsets or decoys found. Residual risk: digit misreading by eye.
+Line chart "Daily revenue", 12 dates D01-D12, assignment 6cbeca039c71ea8cf40c34a7.
+Exact values are embedded as digit PNGs in the page's inline JS (tooltip images). I decoded and read them (upscaled), no pixel estimation of the plot.
+Values are whole USD; no unit conversion needed. Sanity-checked against each point's bucket height. Result is identical to the previous attempt.
