@@ -1,5 +1,6 @@
-1. Open chart_page.html; the inline module script has a `points` array: {label:"D01".., bucket:N, image:"data:image/png;base64,..."}.
-2. The exact revenue (whole USD) is only rendered as digits in each point's base64 PNG (shown in the tooltip on hover/click).
-3. Decode each PNG with python (re.findall on label and base64, base64.b64decode), view each image and read the 5 digits.
-4. Cross-check against `bucket` (y = 310 - bucket*13; axis 65px per 25k): all values are consistent with their bucket heights.
-Assignment ID is printed on the page: "Assignment ID: <code>...</code>".
+Source: inline JS in chart_page.html. `points` array has {label, bucket, image}; image is a base64 PNG
+(the tooltip) showing the exact revenue digits in USD. Steps:
+1. Regex r'"label":"(D\d+)","bucket":\d+,"image":"data:image/png;base64,([^"]+)"' over chart_page.html.
+2. Base64-decode each PNG, view it, read the digits (D01..D12).
+3. Cross-check: bucket*5000 approximates the value (y=310-bucket*13, 65px per 25k); all agree within ~5k.
+Values are whole dollars (tooltip says USD; no unit scaling).
