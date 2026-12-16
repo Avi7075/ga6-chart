@@ -1,7 +1,6 @@
-Source: inline JS in chart_page.html: `const {type,points}={...}` holds 12 points (label, bucket, image).
-Each point's exact revenue is a base64 PNG (pixel-font digits) shown in the tooltip, in USD (no unit scaling).
-Steps:
-1. Regex-extract the JSON after `const {type,points}=` from chart_page.html.
-2. Decode each point's base64 PNG to D01.png..D12.png.
-3. Render them enlarged (Playwright screenshot of an HTML page of <img> tags) and read the digits.
-Assignment ID is the text "Assignment ID: ..." in the page.
+Source: inline JS in chart_page.html (module script). Each point has label D01..D12, a coarse "bucket"
+(y = 310 - bucket*13, 5000 USD per bucket) and an "image" data-URI PNG showing the exact whole-dollar
+revenue as pixel digits (shown in the tooltip). Steps:
+1. Regex-extract label + base64 PNG for each point from chart_page.html.
+2. Render them upscaled (nearest-neighbour) in Playwright, screenshot, read digits visually.
+3. Cross-check each value against bucket*5000 (all within one bucket of the value).
