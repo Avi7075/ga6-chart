@@ -1,8 +1,6 @@
-Source: inline <script type="module"> in chart_page.html holds {"type":"line","points":[{label,bucket,image}...]}.
-Each point's "image" is a base64 PNG (96x33) showing the exact revenue digits (the tooltip image).
 Steps:
-1. Regex  "label":"(D\d+)","bucket":\d+,"image":"data:image/png;base64,([^"]+)"  over chart_page.html.
-2. Base64-decode each to D01.png..D12.png (written to /tmp/imgs).
-3. View each image and read the digits.
-4. Sanity check: bucket*5000 (13px per bucket, 65px per 25k on axis) approximates each value.
-Units: whole US dollars (tooltip says "USD"); no conversion.
+1. Open chart_page.html. The inline module script has a JSON object {type, points:[{label,bucket,image}]}.
+2. Each point's `image` is a base64 PNG of the exact revenue digits (the tooltip shows it).
+3. Decode with python: re.findall(r'"label":"(D\d+)","bucket":\d+,"image":"data:image/png;base64,([^"]+)"', html), base64-decode each to a PNG.
+4. Read the digits in each PNG visually (no OCR available).
+5. Sanity check: bucket*5000 (axis: 65px = 25k, 13px per bucket) is close to each value.

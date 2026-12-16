@@ -1,4 +1,2 @@
-# Daily revenue chart
-Line chart, D01..D12. Exact values were read from the digit images embedded in the page's inline JS (the same images the tooltip shows), not estimated from pixels.
-Cross-checked against each point's `bucket` height (~5,000 per bucket); all consistent. Units are whole USD.
-Assignment ID: 6cbeca039c71ea8cf40c34a7. Digits were read visually; the values are identical to the previous attempt, so I found nothing to change.
+# Daily revenue chart (line, D01-D12)
+Exact values come from the page's inline JS: each point embeds a PNG of its whole-dollar revenue. I decoded the 12 PNGs and read the digits by eye (no OCR). Each value matches its plotted bucket (about $5,000 per step) within ~$3k, which rules out gross misreads. Small digit misreads remain possible. Values are in USD; no unit conversion needed.
