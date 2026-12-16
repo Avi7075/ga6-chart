@@ -1,3 +1,3 @@
-Source: inline JS in chart_page.html: const {type,points}={...}. Each point has label (D01..D12), a coarse "bucket" (drawing height) and an "image" data-URI PNG showing the exact revenue in digits (USD, whole dollars).
-Steps: regex out label + base64 PNG per point with Python (re, base64), write to PNG files, render them enlarged in an HTML page via Playwright screenshot, read digits visually.
-Cross-check: bucket*5000 approx matches each value (25k per 5 buckets).
+1. chart_page.html inline module script has const {type,points} = {...}; each point has label (D01..D12), a coarse "bucket" (y position only) and "image": a base64 PNG data URI that the tooltip displays, containing the exact revenue in digits (USD).
+2. Decode each data URI with python (re.findall on '"label":"(D\d+)","bucket":\d+,"image":"data:image/png;base64,([^"]+)"', base64.b64decode, write PNG).
+3. Read the digits in each PNG visually. Cross-check against bucket height (y=310-bucket*13; axis 0-100k over 260px): consistent.

@@ -1,2 +1,2 @@
-Line chart "Daily revenue", assignment 6cbeca039c71ea8cf40c34a7, 12 dates D01-D12.
-Exact values are embedded as digit images (tooltip PNGs) in the page's inline JS; I decoded them and read the digits from enlarged renders. Values are in USD, no unit conversion needed (axis labels are 25k steps, linear). Each reading was sanity-checked against the point's bucket height. Digits were read by eye, so a small misread risk exists.
+Line chart "Daily revenue", 12 dates D01-D12, USD whole dollars (no unit scaling).
+Exact values come from the tooltip images (base64 PNGs of digits) embedded in the page's inline script, decoded and read visually; not estimated from chart pixels. Cross-checked with the bucket positions. Values are identical to attempt 1.
