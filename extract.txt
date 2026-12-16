@@ -1,3 +1,4 @@
-1. chart_page.html has inline module JS with const {type,points}={...}; each point has label (D01..D12), a coarse "bucket" (5k USD per bucket, used only for drawing) and an "image" data-URI PNG that renders the exact revenue digits (shown in the tooltip).
-2. Decode each PNG with python (re.findall on '"label":"(D\d+)","bucket":\d+,"image":"data:image/png;base64,([^"]+)"', base64.b64decode) and read the digits visually.
-3. Sanity check: value/5000 is approximately the bucket for every date (consistent).
+Source: chart_page.html inline module script; const {type,points} = JSON with label, bucket, image (base64 PNG of the exact revenue digits).
+Steps: regex-extract label/bucket/image, base64-decode each PNG, view the digits, transcribe.
+Cross-check: bucket*5000 (axis: 65px per 25k, y=310-bucket*13) is within ~2.5k of each value.
+Values are whole USD, no unit conversion.
