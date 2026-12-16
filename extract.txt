@@ -1,6 +1,8 @@
-Source: inline JS in chart_page.html. `points` array has per-date {label, bucket, image}.
-`bucket` is only the plotted height (coarse); the exact whole-dollar value is rendered as a
-base64 PNG (digits) in `image`, shown in the tooltip on hover/click.
-Steps: regex out label + base64 PNG for each point, decode to files, view each image and read the digits.
-  re.findall(r'"label":"(D\d+)","bucket":\d+,"image":"data:image/png;base64,([^"]+)"', html)
-Values are in USD already (tooltip says "USD"); no unit conversion.
+Source: inline JS in chart_page.html (also net/000__questionData.txt). The `points` array has, per date code,
+a coarse "bucket" (y-position, ~$5k per bucket) and an "image": a base64 PNG showing the exact revenue in digits.
+Steps:
+1. Regex the page for "label":"Dxx","bucket":N,"image":"data:image/png;base64,..." and decode each PNG to a file:
+   re.findall(r'"label":"(D\d+)","bucket":\d+,"image":"data:image/png;base64,([^"]+)"', html); base64.b64decode -> Dxx.png
+2. View each 96x33 PNG and read the five digits (done visually).
+3. Sanity check: value/5000 ≈ bucket for every date (all matched).
+Values are whole USD (tooltip says "USD"; no unit scaling).
