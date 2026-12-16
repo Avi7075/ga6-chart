@@ -1,3 +1,8 @@
-1. chart_page.html inline module script has const {type,points} = {...}; each point has label (D01..D12), a coarse "bucket" (y position only) and "image": a base64 PNG data URI that the tooltip displays, containing the exact revenue in digits (USD).
-2. Decode each data URI with python (re.findall on '"label":"(D\d+)","bucket":\d+,"image":"data:image/png;base64,([^"]+)"', base64.b64decode, write PNG).
-3. Read the digits in each PNG visually. Cross-check against bucket height (y=310-bucket*13; axis 0-100k over 260px): consistent.
+Source: inline script in chart_page.html (same data as net/000__questionData.txt).
+It holds {"type":"line","points":[{"label":"D01","bucket":N,"image":"data:image/png;base64,..."},...]}.
+The exact revenue for each point is rendered as digits inside the base64 PNG (the tooltip shows it).
+Steps:
+1. Regex  "label":"(D\d+)","bucket":(\d+),"image":"data:image/png;base64,([^"]+)"  and base64-decode each PNG.
+2. View each 96x33 PNG and read the digits.
+3. Sanity check: round(value/5000) == bucket for every point (axis 0-100k).
+No unit scaling: values are whole dollars.
