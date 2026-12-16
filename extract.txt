@@ -1,4 +1,8 @@
-Source: chart_page.html inline module script has const {type,points}={...}; each point has label (D01..D12),
-bucket (coarse bar height, 1 unit = 6.5k USD) and image (base64 PNG of the exact revenue in pixel digits).
-Steps: regex the points, base64-decode each PNG, view it and read the 5 digits (values are already whole USD, no unit scaling).
-Cross-checked each value against the bucket (bucket*~5.4k-6.5k roughly) - all consistent.
+Steps:
+1. In chart_page.html, the inline module script defines const {type,points}={...}; each point has
+   label (D01..D12), bucket (coarse bar height) and image (base64 PNG of the exact revenue digits, shown in the tooltip).
+2. Decode each image (python: re.findall(r'"label":"(D\d+)","bucket":\d+,"image":"data:image/png;base64,([^"]+)"', html),
+   base64.b64decode, save as PNG).
+3. View each PNG and read the digits by eye (no OCR). Values are whole USD (tooltip says "USD"); no unit conversion.
+4. Sanity check: bucket ~= value/5000 (y = 310 - bucket*13, 65px per 25k) - all 12 consistent.
+5. Assignment ID read from the page text: 6cbeca039c71ea8cf40c34a7.

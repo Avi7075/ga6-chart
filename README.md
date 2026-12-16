@@ -1,3 +1,4 @@
-Line chart "Daily revenue", 12 dates D01-D12. Exact values are shown as digit images embedded in the page source (the tooltip image per point).
-I decoded those PNGs and read the digits by eye (no OCR); values are whole USD, no unit conversion. They agree with the coarse bucket heights.
-Re-read all 12 this attempt; they match the previous attempt, so the earlier "unknown" grade was likely not a value error.
+# Daily revenue chart (line, D01-D12)
+Exact values are embedded in chart_page.html as per-point PNG images of digits (shown in the tooltip). I decoded the 12 images and read the digits visually (no OCR). Values are whole USD; no unit conversion needed.
+Cross-check: each value agrees with the point's coarse `bucket` (bucket ~ value/5000). Residual uncertainty: digit misreading by eye, though the images were clear.
+Assignment ID: 6cbeca039c71ea8cf40c34a7
