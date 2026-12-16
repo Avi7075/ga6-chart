@@ -1,5 +1,7 @@
-Source: inline JS in chart_page.html: const {type,points}={...}. Each point has label (D01..D12),
-a "bucket" (only controls the plotted y position; a decoy, not the revenue) and "image"
-(base64 PNG, 96x33, 3x-scaled pixel-font digits) which is what the tooltip shows as the exact value.
-Steps: regex out label+image, base64-decode, decompress PNG (zlib, filter types), sample every 3rd
-pixel, print as ASCII art, read the 5 digits of each image.
+Source: inline JS in chart_page.html. `points` array has per-date objects {label, bucket, image}.
+`image` is a base64 PNG (the tooltip) rendering the exact revenue digits.
+Steps:
+1. Regex r'"label":"(D\d+)".*?base64,([A-Za-z0-9+/=]+)' over chart_page.html; base64-decode each to a PNG.
+2. View each PNG and read the 5 digits (values are whole USD, no unit scaling).
+3. Cross-check: bucket*5000 (y = 310 - bucket*13, 65px = 25k) approximates each value within ~3k.
+Assignment ID read from the page text "Assignment ID: ...".
