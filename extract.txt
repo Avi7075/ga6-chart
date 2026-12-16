@@ -1,4 +1,6 @@
-1. Open chart_page.html. Inline module script holds points[] = {label, bucket, image}; 'bucket' is only a coarse plotting height (decoy).
-2. Exact revenue is a base64 PNG (digits) per point, shown in the tooltip on click/hover.
-3. Decode each PNG (python: re.findall of "label":"(D\d+)".."image":"data:image/png;base64,..." then base64.b64decode) and read the digits visually.
-4. Units: tooltip says USD, whole dollars; no scaling. 12 dates D01..D12 (line chart, one page of 12).
+Source: chart_page.html, inline module script, `points` array. Each point has label (D01..D12),
+bucket (coarse height, 1 unit = 5k USD) and image (base64 PNG showing the exact revenue in digits).
+Steps:
+1. python3 -I: regex  "label":"(D\d+)","bucket":\d+,"image":"data:image/png;base64,([^"]+)"  ; base64-decode each to Dn.png.
+2. View each PNG and read the digits (values are whole USD; no unit scaling, axis labels are 25k steps).
+3. Sanity check: each value is within its bucket*5000 +/- 2500 range of the plotted height.
