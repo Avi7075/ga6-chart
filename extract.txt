@@ -1,4 +1,3 @@
-1. Open chart_page.html; inline JS holds points[] = {label, bucket, image(data URI PNG)}.
-2. Each PNG renders the exact revenue as pixel digits. Decode with Python (re + base64 + PIL), upscale 4x with NEAREST, stack vertically, and read digits visually.
-3. Cross-check: value ~ bucket*5000 (axis: 13px per 5k; y=310-bucket*13). All 12 agree within 5k.
-Assignment ID is in the page text. Values are whole USD, no unit scaling.
+chart_page.html inline module script has const {type,points}={...}; each point has label (D01..D12), a coarse bucket, and an "image" data-URI PNG showing the exact revenue digits (USD).
+Steps: regex '"label":"(D\d+)","bucket":\d+,"image":"data:image/png;base64,([^"]+)"', base64-decode each PNG, composite on white, upscale 4x, read digits visually.
+Bucket check: y=310-bucket*13, axis 65px = 25k, so bucket ~ value/5000 (consistent with the digits).
