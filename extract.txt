@@ -1,5 +1,7 @@
-1. Open chart_page.html. The inline script holds `points`: [{label, bucket, image(data:image/png base64)}]. Exact revenue is only rendered as a digit image (shown in the tooltip on select).
-2. Decode each base64 PNG, e.g. python:
-   import re,base64
-   for l,b in re.findall(r'"label":"(D\d+)","bucket":\d+,"image":"data:image/png;base64,([^"]+)"',html): open(l+'.png','wb').write(base64.b64decode(b))
-3. View each PNG and read the 5 digits. Cross-check against bucket (~value/5000).
+Source: inline JS in chart_page.html: `const {type,points}={...}` holds 12 points (label, bucket, image).
+Each point's exact revenue is a base64 PNG (pixel-font digits) shown in the tooltip, in USD (no unit scaling).
+Steps:
+1. Regex-extract the JSON after `const {type,points}=` from chart_page.html.
+2. Decode each point's base64 PNG to D01.png..D12.png.
+3. Render them enlarged (Playwright screenshot of an HTML page of <img> tags) and read the digits.
+Assignment ID is the text "Assignment ID: ..." in the page.
