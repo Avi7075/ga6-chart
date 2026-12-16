@@ -1,8 +1,5 @@
-Source: inline <script type="module"> in chart_page.html. It holds points=[{label,bucket,image(base64 PNG of the exact digits)}].
-Steps:
-1. Regex out each label and its data:image/png;base64 payload, decode to PNG (D01..D12).
-2. Stack the 12 PNGs, upscale 4x (nearest), and read the pixel-font digits visually.
-   import re,base64
-   for l,b in re.findall(r'"label":"(D\d+)","bucket":\d+,"image":"data:image/png;base64,([^"]+)"',html): open(l+'.png','wb').write(base64.b64decode(b))
-3. Cross-check: each value/5000 rounds to the point's "bucket" (axis: 25k per 65px, 13px per bucket). All 12 are consistent.
-Values are whole USD (tooltip says USD); no unit scaling.
+Source: chart_page.html inline module script. const {type,points} = {...} has 12 points, each with label (D01..D12),
+a coarse "bucket" (used for drawing) and an "image" data:image/png (the exact whole-dollar digits shown in the tooltip, USD).
+Steps: regex out label + base64 PNG for each point, decode to PNG files, tile them into a montage, upscale 4x, read digits visually.
+Cross-check: bucket*5k approximates each value on the 0-100k axis (consistent for all 12).
+Code: re.findall(r'"label":"(D\d+)","bucket":\d+,"image":"data:image/png;base64,([^"]+)"', html); base64.b64decode -> PNG.

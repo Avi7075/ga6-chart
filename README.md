@@ -1,2 +1,3 @@
-Line chart "Daily revenue", 12 points D01-D12. Exact values are in the tooltip images embedded in the page source (digit bitmaps), which I decoded and read.
-Each value was cross-checked against the point's bucket (about 5k per bucket) and all agree. The values are unchanged from attempt 1; I re-verified them and found no unit or offset trap. The only residual uncertainty is my visual reading of the digits.
+Daily revenue line chart (12 points, D01-D12). The tooltip digits are embedded as PNG images in the page source; I decoded them and read the digits from an upscaled montage.
+Values are whole USD (the tooltip says USD, no unit scaling). Bucket values (axis position, 5k per bucket) agree roughly with the read values.
+Uncertainty: digits were read visually (pixel font, clear); no estimation from chart.png.
