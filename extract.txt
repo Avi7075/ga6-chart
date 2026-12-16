@@ -1,6 +1,6 @@
-Source: inline <script type="module"> in chart_page.html holds points=[{label,bucket,image(data:image/png base64)}].
-Each image is a rendering of the exact whole-dollar revenue digits (the tooltip shows it). Steps:
-1. Regex-extract label + base64 PNG for D01..D12 and decode to PNG files (python re + base64).
-2. Upscale/tile the PNGs and read the digits visually.
-3. Cross-check against "bucket" (bucket*5000 ~ value): all 12 agree within one bucket.
-Assignment ID read from page text "Assignment ID: ...".
+Source: inline <script type="module"> in chart_page.html holds {"type":"line","points":[{label,bucket,image(data:image/png base64)}...]}.
+The exact revenue is only shown as a PNG of digits per point (the tooltip image). Steps:
+1. Regex all "label":"Dxx","bucket":N,"image":"data:image/png;base64,..." entries.
+2. Base64-decode each PNG, upscale 4x with PIL (LANCZOS), tile into one image, view and read digits.
+3. Sanity check: each value is within ~5k of bucket*5000 (bucket = coarse height).
+No unit scaling; y axis labels 0-100k linear (j*25k per gridline).

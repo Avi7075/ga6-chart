@@ -1,2 +1,2 @@
-Daily revenue line chart (D01-D12, USD, 12 points, no unit scaling).
-Exact values are not in numeric form; the page embeds PNG images of the digits per point (shown in the tooltip). I decoded these from the page source and read the digits. Cross-checked against the coarse "bucket" heights (bucket*5k), all consistent. Digits were read by eye from upscaled images, so a small chance of misreading remains.
+Daily revenue line chart, 12 points D01-D12, assignment 6cbeca039c71ea8cf40c34a7.
+Exact values are not stored as numbers; each point embeds a PNG of its digits (the tooltip). I decoded, enlarged and read them visually (re-verified on a second attempt, identical readings). Cross-checked against each point's coarse bucket (bucket x 5k). No unit scaling, offsets or decoys found. Residual risk: digit misreading by eye.
