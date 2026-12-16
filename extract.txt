@@ -1,6 +1,4 @@
-1. Open chart_page.html. The inline script holds points[] with label (D01..D12), a coarse "bucket" (for drawing) and an "image" (base64 PNG showing the exact revenue digits, USD).
-2. Decode each PNG:
-   import re,base64; h=open('chart_page.html').read()
-   for l,b in re.findall(r'"label":"(D\d+)","bucket":\d+,"image":"data:image/png;base64,([^"]+)"',h): open(l+'.png','wb').write(base64.b64decode(b))
-3. Read the digits in each image visually.
-4. Cross-check: bucket*5000 approximates each value (y-axis 25k per 5 buckets); all 12 agree.
+1. Open chart_page.html (saved render). Inline JS defines points=[{label:"D01",bucket,image:"data:image/png;base64,..."},...].
+2. Each point's exact revenue (whole USD) is only given as a base64 PNG of digits (the tooltip image).
+3. Decode each PNG with python (re.finditer on '"label":"(D\d+)".*?base64,(...)' + base64.b64decode) and read the digits visually.
+4. Cross-check against the coarse "bucket" field (y = 310 - bucket*13, axis 25k per 65px => ~5k per bucket): all consistent.
