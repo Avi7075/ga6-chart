@@ -1,5 +1,5 @@
-# Daily revenue line chart (12 points, D01-D12)
-Assignment ID 6cbeca039c71ea8cf40c34a7 is shown on the page.
-Values come from the per-point PNG images embedded in the page data (the tooltip images). They were read visually; there was no OCR.
-Each value agrees with its coarse `bucket` field (about 5k per bucket). Values are already whole dollars, with no unit conversion.
-The only uncertainty is a possible digit misread. The live page was not opened with Playwright.
+# Daily revenue chart (line, 12 points D01-D12)
+The page stores no numeric revenue; each point carries a small PNG showing the exact whole-dollar value (USD, no unit scaling).
+I decoded the 12 PNGs from the inline JS in chart_page.html and read the digits visually (no OCR available).
+Sanity check: every value is within ~3k of its coarse `bucket`*5000, which catches gross misreads only.
+Uncertainty: a single misread digit is possible. Playwright was not used.
