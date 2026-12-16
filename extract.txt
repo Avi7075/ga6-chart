@@ -1,4 +1,8 @@
-Data source: chart_page.html inline module script, const {type,points}=... Each point has label (D01..D12), a coarse "bucket" (axis position only), and "image": a base64 PNG showing the exact revenue digits (USD, whole dollars).
-Steps: regex-extract label+base64 for each point, decode to PNGs, tile and view them, read digits visually.
-  re.findall(r'"label":"(D\d+)".*?base64,([^"]+)"', html)
-Sanity check: bucket*5k approx matches each value (e.g. D02 bucket 16 -> 78725).
+Source: inline JS in chart_page.html: const {type,points}={...}. Each point has label (D01..D12),
+a coarse "bucket" and an "image" (base64 PNG of the exact revenue digits, shown in the tooltip).
+Steps:
+1. Regex '"label":"(D\d+)","bucket":\d+,"image":"data:image/png;base64,([^"]+)"' over chart_page.html.
+2. Base64-decode each into a PNG (96x33), upscale and tile them into one montage with PIL.
+3. Read the digits visually from the montage.
+4. Sanity check: bucket*~5k is approximately the value (y = 310 - bucket*13, axis 0-100k).
+Values are whole USD (tooltip label says USD).
