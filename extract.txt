@@ -1,8 +1,9 @@
-Source: inline script in chart_page.html (same data as net/000__questionData.txt).
-It holds {"type":"line","points":[{"label":"D01","bucket":N,"image":"data:image/png;base64,..."},...]}.
-The exact revenue for each point is rendered as digits inside the base64 PNG (the tooltip shows it).
-Steps:
-1. Regex  "label":"(D\d+)","bucket":(\d+),"image":"data:image/png;base64,([^"]+)"  and base64-decode each PNG.
-2. View each 96x33 PNG and read the digits.
-3. Sanity check: round(value/5000) == bucket for every point (axis 0-100k).
-No unit scaling: values are whole dollars.
+import re,base64,sys
+s=open(sys.argv[1]).read()
+for l,b in re.findall(r'"label":"(D\d+)","bucket":\d+,"image":"data:image/png;base64,([^"]+)"',s):
+    open(f'/tmp/imgs/{l}.png','wb').write(base64.b64decode(b))
+
+# Steps: run `python3 -I dec.py chart_page.html` (above) to decode the base64 PNG
+# tooltip image embedded for each point in the inline <script> of chart_page.html
+# into /tmp/imgs/Dxx.png; read the digits in each image visually.
+# Cross-check: each value ~= point "bucket" * 5000 (rounded); all 12 agree.
