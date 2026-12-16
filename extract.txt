@@ -1,5 +1,8 @@
-1. Open chart_page.html. Inline module script has const {type,points} = {...}; each point has label (D01..D12), bucket (pixel-height step, decoy) and image (base64 PNG of the exact revenue digits, same as the tooltip image).
-2. Decode each image:
-   python3 -I -c "import re,base64;h=open('chart_page.html').read();[open('/tmp/img/%s.png'%l,'wb').write(base64.b64decode(b)) for l,b in re.findall(r'\"label\":\"(D\d+)\".*?base64,([A-Za-z0-9+/=]+)',h)]"
-3. Read the digits in each PNG visually (whole USD, no unit scaling).
-4. Cross-check: bucket*5000 approximates each value (y axis 25k per 65px, 13px per bucket).
+1. Open chart_page.html (saved render). Inline module script holds const {type,points}={...}; type=line, 12 points D01..D12.
+2. Each point has "bucket" (coarse y position, ~$5k per unit per the axis) and "image": a base64 PNG showing the exact whole-dollar revenue in digits (tooltip content).
+3. Decode with Python:
+   import re,base64
+   for l,b in re.findall(r'"label":"(D\d+)","bucket":\d+,"image":"data:image/png;base64,([^"]+)"',open('chart_page.html').read()):
+       open(l+'.png','wb').write(base64.b64decode(b))
+4. View each PNG and read the digits. Cross-checked each against bucket*5000 (all within ~$2k).
+Assignment ID is in the page text: 6cbeca039c71ea8cf40c34a7.
