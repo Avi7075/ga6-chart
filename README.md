@@ -1,3 +1,1 @@
-Line chart "Daily revenue", 12 dates D01-D12, USD whole dollars (no unit scaling).
-Exact values come from the per-point PNG images embedded in the page's inline JS (digits rendered as pixel font), decoded, upscaled and read visually. Re-verified in attempt 2; same values as attempt 1.
-Each value is consistent with its coarse bucket height. Only residual risk: a misread digit.
+Daily revenue line chart (D01-D12). Exact values are embedded as digit images (base64 PNGs) in the page's inline JS, shown in the tooltip; I decoded and read them. Cross-checked against each point's bucket (approx value = bucket*5k); all consistent. Values are whole USD, no unit conversion. Digits read by eye from upscaled images; same as the prior attempt's values, which re-verification confirmed.

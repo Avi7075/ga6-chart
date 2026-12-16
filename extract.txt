@@ -1,3 +1,3 @@
-Source: inline JS in chart_page.html: const {type,points}={...}. Each point has label (D01..D12), a coarse "bucket" and an "image" (base64 PNG, pixel-font digits showing the exact dollar value).
-Steps: regex 'base64,([A-Za-z0-9+/=]+)' over chart_page.html, decode each PNG in order (D01..D12), upscale 4x (PIL, NEAREST), tile into a sheet, read digits visually.
-Sanity check: bucket*5000 (axis 25k per 65px, 13px per bucket) is within ~5k of each value.
+1. Open chart_page.html; inline module script has points[{label,bucket,image}] where image is a base64 PNG of the exact revenue digits (shown in tooltip).
+2. Decode each base64 PNG (python re + base64), upscale, and read digits visually.
+3. Cross-check against "bucket" (y = 310 - bucket*13; 65px = 25k, so bucket*5k approx): all values consistent.
