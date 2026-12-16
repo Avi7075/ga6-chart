@@ -1,8 +1,3 @@
-Source: inline JS in chart_page.html: const {type,points}={...}. Each point has label (D01..D12),
-a coarse "bucket" and an "image" (base64 PNG of the exact revenue digits, shown in the tooltip).
-Steps:
-1. Regex '"label":"(D\d+)","bucket":\d+,"image":"data:image/png;base64,([^"]+)"' over chart_page.html.
-2. Base64-decode each into a PNG (96x33), upscale and tile them into one montage with PIL.
-3. Read the digits visually from the montage.
-4. Sanity check: bucket*~5k is approximately the value (y = 310 - bucket*13, axis 0-100k).
-Values are whole USD (tooltip label says USD).
+1. Open chart_page.html. Inline module script has const {type,points}={...}; each point has label (D01..D12), a coarse "bucket" (used for y position, 5k per bucket) and "image": a base64 PNG of the exact revenue in digits (shown in tooltip).
+2. Decode each PNG with Python (re.findall on '"label":"(D\d+)","bucket":\d+,"image":"data:image/png;base64,([^"]+)"', base64.b64decode), upscale, and read the digits visually.
+3. Sanity check: value/5000 ~ bucket for every point. Units are whole USD (tooltip says USD).
