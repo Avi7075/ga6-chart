@@ -1,8 +1,6 @@
-Steps:
-1. In chart_page.html, the inline module script defines const {type,points}={...}; each point has
-   label (D01..D12), bucket (coarse bar height) and image (base64 PNG of the exact revenue digits, shown in the tooltip).
-2. Decode each image (python: re.findall(r'"label":"(D\d+)","bucket":\d+,"image":"data:image/png;base64,([^"]+)"', html),
-   base64.b64decode, save as PNG).
-3. View each PNG and read the digits by eye (no OCR). Values are whole USD (tooltip says "USD"); no unit conversion.
-4. Sanity check: bucket ~= value/5000 (y = 310 - bucket*13, 65px per 25k) - all 12 consistent.
-5. Assignment ID read from the page text: 6cbeca039c71ea8cf40c34a7.
+Source: inline <script type="module"> in chart_page.html holds points=[{label,bucket,image:"data:image/png;base64,..."}].
+Each point's exact value is rendered as a digit PNG (the tooltip image). Steps:
+1. python3 -I: regex r'"label":"(D\d+)","bucket":(\d+),"image":"data:image/png;base64,([^"]+)"' over chart_page.html; base64-decode each to /tmp/d/Dxx.png.
+2. View each PNG (96x33, digits) and transcribe the number.
+3. Cross-check: value/5000 rounds to the point's bucket (bar height) for all 12.
+Values are whole USD already (tooltip says "USD"); no unit conversion.
