@@ -1,3 +1,7 @@
-1. Open chart_page.html; inline module script has points[{label,bucket,image}] where image is a base64 PNG of the exact revenue digits (shown in tooltip).
-2. Decode each base64 PNG (python re + base64), upscale, and read digits visually.
-3. Cross-check against "bucket" (y = 310 - bucket*13; 65px = 25k, so bucket*5k approx): all values consistent.
+Source: inline JS in chart_page.html: const {type,points}={...}; each point has label (D01..D12), bucket, and
+image = base64 PNG of the exact revenue digits (the tooltip shows this image).
+Steps:
+1. Regex  "label":"(D\d+)","bucket":\d+,"image":"data:image/png;base64,([^"]+)"  over chart_page.html; base64-decode each to Dxx.png.
+2. View each small PNG and read the 5 digits (no OCR available; read visually).
+3. Cross-checked against bucket*5000 (y = 310 - bucket*13, 65px = 25k): all values within ~5k of bucket*5k.
+Assignment ID from the page text "Assignment ID: ...". Axis is linear in k USD, values already whole dollars.
