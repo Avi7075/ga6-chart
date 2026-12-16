@@ -1,8 +1,3 @@
-Source: inline JS in chart_page.html (also net/000__questionData.txt). The `points` array has, per date code,
-a coarse "bucket" (y-position, ~$5k per bucket) and an "image": a base64 PNG showing the exact revenue in digits.
-Steps:
-1. Regex the page for "label":"Dxx","bucket":N,"image":"data:image/png;base64,..." and decode each PNG to a file:
-   re.findall(r'"label":"(D\d+)","bucket":\d+,"image":"data:image/png;base64,([^"]+)"', html); base64.b64decode -> Dxx.png
-2. View each 96x33 PNG and read the five digits (done visually).
-3. Sanity check: value/5000 ≈ bucket for every date (all matched).
-Values are whole USD (tooltip says "USD"; no unit scaling).
+1. chart_page.html has inline module JS with const {type,points}={...}; each point has label (D01..D12), a coarse "bucket" (5k USD per bucket, used only for drawing) and an "image" data-URI PNG that renders the exact revenue digits (shown in the tooltip).
+2. Decode each PNG with python (re.findall on '"label":"(D\d+)","bucket":\d+,"image":"data:image/png;base64,([^"]+)"', base64.b64decode) and read the digits visually.
+3. Sanity check: value/5000 is approximately the bucket for every date (consistent).
