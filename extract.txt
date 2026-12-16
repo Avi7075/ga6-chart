@@ -1,7 +1,4 @@
-Source: inline JS in chart_page.html: const {type,points}={...}. Each point has label (D01..D12), bucket (coarse bar height), and image (base64 PNG of the exact revenue digits, shown in the tooltip).
-Steps: regex base64 PNGs from chart_page.html, decode with PIL, upscale 4x NEAREST, stack, view and read digits.
-Cross-check: bucket*5000 (axis 25k per 65px, 13px per bucket) is within 5k of each value.
-Code:
-  import re,base64,io; from PIL import Image
-  h=open('chart_page.html').read()
-  ims=[Image.open(io.BytesIO(base64.b64decode(m))) for m in re.findall(r'base64,([^"]+)"',h)]
+Data source: chart_page.html inline module script, const {type,points}=... Each point has label (D01..D12), a coarse "bucket" (axis position only), and "image": a base64 PNG showing the exact revenue digits (USD, whole dollars).
+Steps: regex-extract label+base64 for each point, decode to PNGs, tile and view them, read digits visually.
+  re.findall(r'"label":"(D\d+)".*?base64,([^"]+)"', html)
+Sanity check: bucket*5k approx matches each value (e.g. D02 bucket 16 -> 78725).
