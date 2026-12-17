@@ -1,9 +1,4 @@
-Source: inline JS in chart_page.html: const {type,points}={...}. Each point has label (D01..D12),
-a bucket (bar height only, coarse) and an "image" data:image/png (96x33) showing the exact revenue digits.
-Steps:
-1. Regex-extract label + base64 PNG for the 12 points, write each to a PNG file.
-2. Decode PNG with decode_digits.py (pure-python zlib/PNG decoder) to a '#'/'.' bitmap.
-3. Each digit is a 5x7 glyph, each cell 3x3 px; glyph k starts at x=3+18k, rows start at y=6.
-   Sample cell centre-top pixels to get 5x7 grids, read the 5 digits of each image.
-4. Cross-check: value ~ bucket*5000 (within ~3%) for all dates. Unit is whole USD.
-Week 1 = D01-D06, Week 2 = D07-D12 (both selectable in the page; all points in the JS).
+1. Open chart_page.html (saved render). Inline module script holds points[{label,bucket,image}] for D01..D12 (Week1=D01-D06, Week2=D07-D12).
+2. Each point's "image" is a base64 96x33 grayscale PNG showing the exact revenue as 5 digits (USD).
+3. Decode with python regex over chart_page.html, base64-decode each PNG, render as ASCII (decode_digits.py) and read the 5 digits.
+4. Cross-check: bucket*5000 is within ~3% of each value (bar height = bucket*13px, 65px = 25k).
