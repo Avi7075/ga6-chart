@@ -1,3 +1,5 @@
-1. chart_page.html inline JS has const {type,points}={...}; each point has label (D01..D12), a coarse "bucket" and an "image" (base64 PNG, 96x33) which the tooltip shows as the exact revenue in digits.
-2. Decode each base64 PNG (python re + base64), then render pixels as ASCII (decode_digits.py, zlib PNG decoder) and read the 5 digits (each glyph is 5 cells wide at 3px per cell).
-3. Sanity check: value approx bucket*5000 (axis: 25k per 65px, bar height = bucket*13px).
+Source: chart_page.html inline module script. The const {type,points} JSON has 12 points (D01..D12; Week 1 = D01-D06, Week 2 = D07-D12).
+Each point has "image": a base64 PNG (the tooltip) showing the exact revenue in digits (USD, whole dollars, no unit scaling).
+Steps: regex-extract label+base64 image per point, decode to /tmp/d/Dxx.png, view each image and read the digits.
+Cross-check: bucket*5k approximates each value on the 0-100k axis (25k per grid line); all 12 values agree.
+Code: re.findall(r'"label":"(D\d+)","bucket":\d+,"image":"data:image/png;base64,([^"]+)"', html); base64.b64decode -> png files.
