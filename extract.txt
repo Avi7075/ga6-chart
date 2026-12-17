@@ -1,3 +1,4 @@
-1. Open chart_page.html; inline JS holds points=[{label,bucket,image(base64 PNG)}] for D01..D12 (bar chart, 6 dates/week; Week1=D01-D06, Week2=D07-D12).
-2. Decode each base64 PNG (re.findall(r'base64,([A-Za-z0-9+/=]+)') + base64.b64decode) and read the digits shown (exact USD tooltip).
-3. Sanity check: bucket*5000 approximates value (bar height 13px per 5k; axis 25k per 65px, no offset/log).
+Source: inline JS in chart_page.html: const {type,points}={...}. Each point has label (D01..D12), a coarse "bucket" and an "image" (base64 PNG, 96x33, 3x-scaled 5x7 pixel-font digits) showing the exact revenue in USD.
+Steps: 1) regex-extract label + base64 PNG per point and decode to files; 2) decode_digits.py (in this dir) prints PNG pixels as ASCII; 3) downsample by 3, split into glyphs at blank columns, map each 5x7 glyph to a digit; each value has 5 digits.
+Weeks: Week 1 = D01-D06, Week 2 = D07-D12 (page slices points 6 per week).
+Sanity check: each value is within ~10% of bucket*5000 (y-axis 0-100k, 25k per gridline = 65px, 13px per bucket).
