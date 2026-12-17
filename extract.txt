@@ -1,8 +1,7 @@
-Source: inline JS in chart_page.html: const {type,points}={...}. Each point has label (D01..D12),
-a coarse "bucket" (bar height, decoy/approximate) and an "image" data:image/png;base64 that is
-the tooltip showing the exact revenue as digits.
+Source: inline <script type="module"> in chart_page.html holds points=[{label,bucket,image(data:image/png base64)}] for D01..D12 (Week 1 = D01-D06, Week 2 = D07-D12).
+Exact dollars exist only as a small grayscale PNG per point (the tooltip image); no numeric field.
 Steps:
-1. Regex  "label":"(D\d+)","bucket":\d+,"image":"data:image/png;base64,([^"]+)"  over chart_page.html.
-2. base64-decode each into a PNG (12 images; Week 1 = D01-D06, Week 2 = D07-D12).
-3. View each PNG and read the digits (values are whole USD, no unit scaling).
-4. Sanity check: bucket*~5000 approximates each value.
+1. regex  "label":"(D\d+)","bucket":(\d+),"image":"data:image/png;base64,([^"]+)"  -> base64-decode each to PNG.
+2. Decode PNG with decode_digits.py (zlib/struct, prints ASCII art), sample every 3rd pixel (glyphs are 3x scaled), read the 5 digits.
+3. Cross-check: bucket*5000 approximates the value (bar height 13px per bucket, axis 25k per 65px); all values fall within their bucket.
+Units: whole USD, no conversion.

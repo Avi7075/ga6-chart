@@ -1,6 +1,3 @@
-# Chart: Daily revenue (bar chart, 12 dates over two weeks)
-Assignment ID: a11b67c7457be63478c78c67.
-The exact values are not stored as numbers; the page embeds each one as a small PNG of digits
-(shown on click). I decoded the 12 PNGs from the inline JS and read the digits by eye.
-Values are whole USD; the axis "k" labels and bar heights are only coarse buckets and were not used.
-Uncertainty: digits were read visually (not OCR); the live page was not opened. Values agree with bar heights.
+# Daily revenue bar chart
+Assignment ID a11b67c7457be63478c78c67; 12 dates (two weeks of 6), D01..D12.
+Exact values are rendered as digit images in the page's inline JS (not numeric data). I decoded each PNG to ASCII art and read the digits by eye; this is a visual read, not OCR. Each value is consistent with its bar bucket (about $5k per bucket). Units are whole USD. The live page was not opened. Residual uncertainty: possible misreading of a digit.
