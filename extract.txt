@@ -1,4 +1,2 @@
-Source: net/000__questionData.txt (page HTML). Inline script has const {type,points} = {...}; each point has label (D01..D12),
-bucket, and image = base64 PNG (96x33 grayscale) showing the exact revenue digits.
-Steps: regex out label/base64 per point, decode PNG (decode_digits.py: pure-python PNG decoder printing ASCII art), read the 5 digits of each glyph row.
-Cross-checked against attempt 1; only D01 differed (91952, not 91652).
+Source: net/000__questionData.txt (inline JS in the page). It holds points[] with label D01..D12, a coarse "bucket", and a base64 PNG (96x33 grayscale) showing the exact revenue in digits.
+Steps: regex out each data:image/png;base64 string, decode to dNN.png, read the digits (view image / render pixels as ASCII with decode_digits.py). Both weeks are covered by D01-D12. Values are whole dollars, no unit conversion.

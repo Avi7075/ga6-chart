@@ -1,3 +1,4 @@
-Chart: Daily revenue bar chart (2 weeks, D01-D12). Exact values are embedded as small digit PNGs in the page's inline data.
-I decoded them to ASCII art and read the digits. Values are whole USD, no unit conversion. Correction vs attempt 1: D01 = 91952.
-Residual risk: manual digit reading.
+Daily revenue bar chart, assignment a11b67c7457be63478c78c67.
+Exact values were read from the digit PNG embedded for each date in the page data (not estimated from bar heights). Weeks 1 and 2 together are D01-D12.
+Correction vs attempt 2: D01 is 91652 (third digit is a 6, verified by pixel dump), not 91952. The other 11 values were re-read and unchanged.
+Residual risk: a misread digit.
