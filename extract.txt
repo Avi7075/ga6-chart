@@ -1,5 +1,3 @@
-1. In chart_page.html, the inline JS `points` array has 12 entries {label:"D01".., bucket, image:"data:image/png;base64,..."}.
-2. The page shows a tooltip image with the exact revenue in digits for each point. Decode each base64 PNG:
-   re.findall(r'"label":"(D\d+)","bucket":\d+,"image":"data:image/png;base64,([^"]+)"', html) -> write PNGs.
-3. Read the digits of each PNG visually. Cross-check against bucket (bar height = bucket*13px; 25k per 65px, so value ~ bucket*5000).
-4. Bar chart shows 6 dates per week (Week 1 = D01-D06, Week 2 = D07-D12); all 12 included. Units: USD whole dollars.
+1. Open chart_page.html; inline JS holds points=[{label,bucket,image(base64 PNG)}] for D01..D12 (bar chart, 6 dates/week; Week1=D01-D06, Week2=D07-D12).
+2. Decode each base64 PNG (re.findall(r'base64,([A-Za-z0-9+/=]+)') + base64.b64decode) and read the digits shown (exact USD tooltip).
+3. Sanity check: bucket*5000 approximates value (bar height 13px per 5k; axis 25k per 65px, no offset/log).
