@@ -1,3 +1,4 @@
-Line chart "Daily revenue", 12 points D01-D12. Exact revenue is embedded as digit images (base64 PNG) in the page's inline JS, not as text.
-I decoded each image and read the digits visually (re-checked twice, second pass identical). Values are whole USD; axis 0-100k, no unit scale trap.
-Each value is consistent with its point's bucket height (~5k per bucket). Residual risk: a visual misread of a digit.
+Bar chart "Daily revenue" with 12 dates (2 weeks x 6). The page's inline JS embeds, per date, a PNG image of the exact
+revenue digits (shown in the tooltip). I decoded the images and read the digits by eye (no OCR tool), then
+cross-checked each against the bar bucket height (~$5k per bucket); all consistent. Values are whole USD, no unit
+conversion needed. Small residual risk of a misread digit; no pixel-estimation of bars was used.

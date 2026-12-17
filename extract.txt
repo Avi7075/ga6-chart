@@ -1,4 +1,8 @@
-Data source: inline JS in chart_page.html: const {type,points}={...}. Each point has label (D01..D12), bucket (plot height), and
-image = base64 PNG of the exact revenue digits (shown in the tooltip).
-Steps: regex '"label":"(D\d+)","bucket":\d+,"image":"data:image/png;base64,([^"]+)"' over chart_page.html,
-base64-decode each to PNG, view each image and read the digits. Cross-check: y = 310 - bucket*13, axis 65px = 25k (bucket ~ 5k).
+Steps:
+1. Open chart_page.html. Inline JS defines points=[{label,bucket,image}], where image is a base64 PNG
+   data URI showing the exact revenue in digits (the tooltip displays it). Bucket is only a coarse bar height.
+2. Decode each image with Python:
+   re.findall(r'"label":"(D\d+)","bucket":\d+,"image":"data:image/png;base64,([^"]+)"', html) -> write D##.png
+3. Read the digits of each PNG visually (no OCR available). Sanity check: value ~ bucket*5000 for all points.
+4. Assignment ID read from the page text "Assignment ID: ...". Values are USD whole dollars (no unit scaling).
+Weeks 1 and 2 = D01-D06 and D07-D12.
