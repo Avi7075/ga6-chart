@@ -1,4 +1,3 @@
-Bar chart "Daily revenue" with 12 dates (2 weeks x 6). The page's inline JS embeds, per date, a PNG image of the exact
-revenue digits (shown in the tooltip). I decoded the images and read the digits by eye (no OCR tool), then
-cross-checked each against the bar bucket height (~$5k per bucket); all consistent. Values are whole USD, no unit
-conversion needed. Small residual risk of a misread digit; no pixel-estimation of bars was used.
+Chart: Daily revenue bar chart (2 weeks, D01-D12). Exact values are embedded as small digit PNGs in the page's inline data.
+I decoded them to ASCII art and read the digits. Values are whole USD, no unit conversion. Correction vs attempt 1: D01 = 91952.
+Residual risk: manual digit reading.

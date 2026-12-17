@@ -1,8 +1,4 @@
-Steps:
-1. Open chart_page.html. Inline JS defines points=[{label,bucket,image}], where image is a base64 PNG
-   data URI showing the exact revenue in digits (the tooltip displays it). Bucket is only a coarse bar height.
-2. Decode each image with Python:
-   re.findall(r'"label":"(D\d+)","bucket":\d+,"image":"data:image/png;base64,([^"]+)"', html) -> write D##.png
-3. Read the digits of each PNG visually (no OCR available). Sanity check: value ~ bucket*5000 for all points.
-4. Assignment ID read from the page text "Assignment ID: ...". Values are USD whole dollars (no unit scaling).
-Weeks 1 and 2 = D01-D06 and D07-D12.
+Source: net/000__questionData.txt (page HTML). Inline script has const {type,points} = {...}; each point has label (D01..D12),
+bucket, and image = base64 PNG (96x33 grayscale) showing the exact revenue digits.
+Steps: regex out label/base64 per point, decode PNG (decode_digits.py: pure-python PNG decoder printing ASCII art), read the 5 digits of each glyph row.
+Cross-checked against attempt 1; only D01 differed (91952, not 91652).
