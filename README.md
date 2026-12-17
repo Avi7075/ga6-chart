@@ -1,6 +1,4 @@
-# Daily revenue bar chart
-Chart: bar chart, 12 dates (D01-D12) over two weeks. Exact revenue is embedded in the page as
-digit images (tooltip bitmaps) in the inline JS data; I decoded them and read the digits visually.
-Each value was cross-checked against the point's coarse `bucket` (value/5000 rounded) - all 12 agree.
-Units are whole USD; no scaling needed. Uncertainty: digits were read by eye from small bitmaps,
-so a misread of a digit that does not change the bucket is possible; the live page was not opened.
+Bar chart "Daily revenue", assignment a11b67c7457be63478c78c67, 12 dates (Week 1 = D01-D06, Week 2 = D07-D12).
+Exact values are bitmap digit images (tooltips) embedded in the page JS; I decoded them to ASCII and read them. No pixel estimation of bar heights.
+All values match the coarse bucket (value/5000). Units are whole USD. Re-read all 12 in this attempt; values unchanged from attempt 1.
+Residual risk: manual digit reading (a misread digit within the bucket range wouldn't be caught by the bucket check).

@@ -1,7 +1,4 @@
-Source: inline JS in chart_page.html (also net/000__questionData.txt): const {type,points}={...}.
-Each of the 12 points (D01..D12; bar chart, Week 1 = D01-D06, Week 2 = D07-D12) has a "bucket"
-(coarse bar height, value/5000 rounded) and an "image" (base64 PNG, shown in the tooltip) that
-renders the exact revenue in digits.
-Steps: regex out label + base64 image per point, decode to PNG files in a scratch directory,
-view each image and read the 5 digits. Cross-check: round(value/5000) == bucket for all 12.
-Values are in whole USD (tooltip says "USD"); axis ticks "25k.." only label the bar scale.
+Source: inline JS in chart_page.html: const {type,points}={...}. Each point has label (D01..D12), a coarse "bucket" (value/5000) and
+an "image" data-URI PNG (96x33 grayscale) showing the exact dollar amount as 5 digits (the tooltip).
+Steps: regex out label/bucket/base64 PNG for all 12 points; decode each PNG (decode_digits.py renders pixels as ASCII); read the digits.
+Cross-check: round(value/5000) == bucket for every date. Axis is 0-100k, in whole USD (no unit scaling).
