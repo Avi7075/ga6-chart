@@ -1,4 +1,3 @@
-Bar chart "Daily revenue", assignment a11b67c7457be63478c78c67, 12 dates (Week 1 = D01-D06, Week 2 = D07-D12).
-Exact values are bitmap digit images (tooltips) embedded in the page JS; I decoded them to ASCII and read them. No pixel estimation of bar heights.
-All values match the coarse bucket (value/5000). Units are whole USD. Re-read all 12 in this attempt; values unchanged from attempt 1.
-Residual risk: manual digit reading (a misread digit within the bucket range wouldn't be caught by the bucket check).
+Bar chart "Daily revenue", assignment a11b67c7457be63478c78c67, 12 dates (D01-D12, two weeks).
+Exact values are not numeric in the page; each tooltip is a small PNG of the dollar amount embedded in inline JS. I extracted the 12 PNGs and read the digits by eye (re-verified one by one). Bar heights (bucket) are coarse and consistent with the values (value/5000 rounded).
+Units: whole dollars. Uncertainty: digits were read manually from images; the live page was not opened.

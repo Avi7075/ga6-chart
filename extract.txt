@@ -1,4 +1,4 @@
-Source: inline JS in chart_page.html: const {type,points}={...}. Each point has label (D01..D12), a coarse "bucket" (value/5000) and
-an "image" data-URI PNG (96x33 grayscale) showing the exact dollar amount as 5 digits (the tooltip).
-Steps: regex out label/bucket/base64 PNG for all 12 points; decode each PNG (decode_digits.py renders pixels as ASCII); read the digits.
-Cross-check: round(value/5000) == bucket for every date. Axis is 0-100k, in whole USD (no unit scaling).
+1. Open chart_page.html (saved render). Inline module script defines const {type,points}={...} with 12 points (D01..D12).
+2. Each point has a coarse "bucket" (bar height, decoy) and an "image" data:image/png;base64 holding the exact dollar amount as rendered digits.
+3. Decode each base64 PNG (python: re.findall(r'"label":"(D\d+)".*?base64,([^"]+)"', html); base64.b64decode) and read the digits visually (upscaled/viewed each image).
+4. Values are whole dollars (no unit scaling). Sanity check: round(value/5000) == bucket for every point.
