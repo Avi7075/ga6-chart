@@ -1,3 +1,1 @@
-Bar chart "Daily revenue", two weeks (D01-D06, D07-D12), assignment a11b67c7457be63478c78c67.
-Exact values come from the digit images embedded in the page's inline JS (the tooltip images), decoded and read by eye. Whole USD, no unit conversion.
-Cross-checked against bar heights (bucket x 5000). Residual risk: a digit misread by eye.
+Bar chart "Daily revenue", 12 dates over two weeks (6 per week). Exact values are not in plain text. Each date's tooltip is a small PNG of digits embedded in the page script. I decoded the PNGs, rendered them as a 5x7 pixel font and read the digits. I re-checked all 12 and each is consistent with its bar height (bucket*5000, within about 10%). Values are whole USD, with no unit scaling. The only residual risk is a misread digit.

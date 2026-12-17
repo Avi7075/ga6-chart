@@ -1,5 +1,4 @@
-1. Open chart_page.html (saved render). The inline module script holds points=[{label,bucket,image}] for D01..D12 (bar chart, 6 per week).
-2. The exact revenue is a base64 PNG digit image per point ("image" field), shown in the tooltip on click.
-3. Decode each with Python (re.findall on the label/bucket/image fields, base64.b64decode, write PNG), then read the digits visually.
-4. Sanity check: bar height bucket*5000 (axis 25k per 65px, 13px/bucket) is within ~10% of each value.
-Assignment ID is printed in the page text.
+1. Open chart_page.html; the inline module script holds const {type,points} with 12 points (D01..D12), each with a bucket and a base64 PNG "image" (the tooltip shows this image as the exact revenue digits).
+2. Extract each base64 PNG with a regex, decode it, and render it as ASCII (decode_digits.py, a plain-Python PNG decoder). Downsample by 3 px to a 5x7 pixel font grid, 6 cells per digit, 5 digits per image.
+3. Read the digits and cross-check each against bucket*5000 (13px = 5k on the axis). All 12 agree.
+Values are whole dollars (tooltip label says USD).
