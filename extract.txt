@@ -1,7 +1,7 @@
-1. Open chart_page.html. The inline script holds const {type,points} = {...} with 12 points (D01..D12).
-2. Each point has a coarse "bucket" and an "image": a base64 PNG (96x33) of the exact dollar value in digits.
-3. Base64-decode each PNG and render it as ASCII with decode_digits.py (pure Python, zlib), e.g.
-   python3 -I decode_digits.py D01.png
-   Then read the 5 digits of each image.
-4. Sanity check: the canvas y = 310 - bucket*13, with 65px per 25k, so bucket*5000 ~ value. All 12 values agree.
-Week 1 = D01-D06, Week 2 = D07-D12 (6 bars per week).
+Source: inline JS in chart_page.html (net/000__questionData.txt has same). The `points` array has per-date
+{label, bucket, image}; `image` is a base64 8-bit grayscale PNG (96x33) showing the exact revenue as 5 digits
+(shown in the tooltip on click). Steps:
+1. Regex  "label":"(D\d+)","bucket":\d+,"image":"data:image/png;base64,([^"]+)"  -> decode each PNG to file.
+2. Render each with decode_digits.py (prints ASCII art of pixels <128) and read the digits (3px strokes, 5 digits).
+3. Sanity check: bucket*5000 ~= value (bar height 13px per 5k; axis 0-100k). All 12 agree.
+Units: whole USD ("USD" in tooltip); no scaling. Week 1 = D01-D06, Week 2 = D07-D12.
