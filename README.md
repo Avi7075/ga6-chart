@@ -1,2 +1,4 @@
-Bar chart "Daily revenue", 12 dates over two weeks (6 bars each). Exact values are digit images embedded as tooltip PNGs in the page's inline JS; I decoded and read them visually (no Playwright, no pixel estimation of bar heights).
-Cross-checked against each point's coarse "bucket" (bucket x 5k); all consistent. Only risk: human misreading of a digit image.
+# Daily revenue (bar chart)
+Assignment ID: a11b67c7457be63478c78c67.
+Exact values are embedded as digit images (tooltip PNGs) in the inline JS of chart_page.html. I decoded each PNG to ASCII and read the digits. I re-checked all 12 in attempt 2 and they match attempt 1. Each value is within its bucket (bucket x 5k on the 0-100k axis). Units are whole USD, with no scaling.
+Risk: digits were read from small bitmaps, not from text, so a misread is possible. I did not use Playwright.
