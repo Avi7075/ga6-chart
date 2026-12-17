@@ -1,4 +1,7 @@
-Source: inline JS in chart_page.html: const {type,points}={...}. Each point has label (D01..D12), a coarse "bucket" and an "image" (base64 PNG, 96x33, 3x-scaled 5x7 pixel-font digits) showing the exact revenue in USD.
-Steps: 1) regex-extract label + base64 PNG per point and decode to files; 2) decode_digits.py (in this dir) prints PNG pixels as ASCII; 3) downsample by 3, split into glyphs at blank columns, map each 5x7 glyph to a digit; each value has 5 digits.
-Weeks: Week 1 = D01-D06, Week 2 = D07-D12 (page slices points 6 per week).
-Sanity check: each value is within ~10% of bucket*5000 (y-axis 0-100k, 25k per gridline = 65px, 13px per bucket).
+Source: inline JS in chart_page.html (same as net/000__questionData.txt): const {type,points}={...}.
+Each point has label (D01..D12), a coarse "bucket" (bar height = bucket*5000 USD) and an "image"
+(base64 PNG showing the exact whole-dollar value in digits). Steps:
+1. Regex out label + base64 image for each point; write to PNG files.
+2. Decode each PNG (zlib/PNG unfilter, see decode_digits.py) and print as ASCII; read the 5 digits.
+3. Cross-check each value against bucket*5000 (all within ~10%).
+Week 1 = D01-D06, Week 2 = D07-D12. No unit conversion needed (USD).

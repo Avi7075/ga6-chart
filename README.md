@@ -1,1 +1,4 @@
-Bar chart of daily revenue (12 dates over 2 weeks, 6 each). Exact values are embedded as digit images in the page's inline JS; I decoded the pixel glyphs programmatically (no estimation from bar heights). Values are whole USD, no unit conversion. Sanity-checked against each bar's coarse bucket (x 5000). Remaining risk: a glyph misread, though the patterns were unambiguous.
+Bar chart "Daily revenue" (12 dates, two weeks of 6). Exact values are embedded as digit images
+in the page's inline JS (the tooltip shows them); I decoded those images to ASCII and read the digits,
+and cross-checked each against the bar bucket (bucket*5000). Nothing was estimated from pixels.
+Values are whole USD. Minor risk: digit misreads that stay within the bucket tolerance.
