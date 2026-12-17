@@ -1,7 +1,3 @@
-Source: inline JS in chart_page.html (same as net/000__questionData.txt): const {type,points}={...}.
-Each point has label (D01..D12), a coarse "bucket" (bar height = bucket*5000 USD) and an "image"
-(base64 PNG showing the exact whole-dollar value in digits). Steps:
-1. Regex out label + base64 image for each point; write to PNG files.
-2. Decode each PNG (zlib/PNG unfilter, see decode_digits.py) and print as ASCII; read the 5 digits.
-3. Cross-check each value against bucket*5000 (all within ~10%).
-Week 1 = D01-D06, Week 2 = D07-D12. No unit conversion needed (USD).
+1. chart_page.html inline JS holds points[] with label (D01..D12), bucket (coarse bar height) and image (base64 PNG of exact revenue digits, USD).
+2. Decoded each PNG with a Python script (re + base64) to /tmp/im/Dxx.png, then read the digits from each image visually.
+3. Cross-checked each value against bucket*5000 (axis: 25k per 65px, 13px per bucket); all within ~10%.

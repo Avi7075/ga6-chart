@@ -1,4 +1,2 @@
-Bar chart "Daily revenue" (12 dates, two weeks of 6). Exact values are embedded as digit images
-in the page's inline JS (the tooltip shows them); I decoded those images to ASCII and read the digits,
-and cross-checked each against the bar bucket (bucket*5000). Nothing was estimated from pixels.
-Values are whole USD. Minor risk: digit misreads that stay within the bucket tolerance.
+Bar chart "Daily revenue", 12 dates (Week 1 = D01-D06, Week 2 = D07-D12). Assignment ID a11b67c7457be63478c78c67.
+Exact values are rendered as digit images embedded in the page source (tooltip images). I extracted all 12 images and read the digits one by one (all 12 re-read this attempt). Values are in USD, no unit conversion needed. Cross-checked against bar heights (bucket*5000). Only uncertainty: manual digit reading of the images.
