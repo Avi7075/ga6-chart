@@ -1,5 +1,9 @@
-Source: chart_page.html inline JS `points` array (D01..D12, both weeks: Week 1 = first 6? page shows 6 per week for bar type, 12 points total).
-Each point has an embedded base64 PNG (96x33, 3x-scaled 5x7 pixel font, digit pitch 18px, offset 3) showing the exact revenue in USD.
-Steps: regex out label+base64 from chart_page.html, decode PNG (decode_digits.py, stdlib only), sample every 3rd pixel
-(x = 3+18*digit+3*col, y = 6+3*row), print 5x7 glyphs, read the 5 digits per date.
-Cross-check: each value ~ bucket*5000 (bar height scale 25k per 65px).
+Source: inline JS in chart_page.html: const {type,points}={...}. Each point has label (D01..D12),
+a bucket (bar height only, coarse) and an "image" data:image/png (96x33) showing the exact revenue digits.
+Steps:
+1. Regex-extract label + base64 PNG for the 12 points, write each to a PNG file.
+2. Decode PNG with decode_digits.py (pure-python zlib/PNG decoder) to a '#'/'.' bitmap.
+3. Each digit is a 5x7 glyph, each cell 3x3 px; glyph k starts at x=3+18k, rows start at y=6.
+   Sample cell centre-top pixels to get 5x7 grids, read the 5 digits of each image.
+4. Cross-check: value ~ bucket*5000 (within ~3%) for all dates. Unit is whole USD.
+Week 1 = D01-D06, Week 2 = D07-D12 (both selectable in the page; all points in the JS).

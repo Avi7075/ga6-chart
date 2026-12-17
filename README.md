@@ -1,1 +1,6 @@
-Bar chart "Daily revenue", 12 dates over two weeks (6 per week). Exact values are shown as digit images in the tooltip; they are embedded as base64 PNGs in the page's inline JS. I decoded the pixels into 5x7 glyphs and read them. Values are whole USD (no unit scaling). Each value agrees with its bar bucket (bucket x 5000). Residual risk: glyphs were read by eye.
+# Daily revenue bar chart
+Assignment ID a11b67c7457be63478c78c67. Bar chart with 12 dates (two weeks of 6).
+Exact values are in the page's inline JS as small digit images (one per date); I decoded
+these 5x7 glyph images to integers (whole USD, no unit scaling). Bar heights (bucket*5000)
+are only coarse and agree within ~3% as a sanity check.
+Uncertainty: digits were read by eye from sampled glyph grids, not OCR; a misread is unlikely but possible.
