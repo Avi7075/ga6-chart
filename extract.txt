@@ -1,2 +1,8 @@
-Source: net/000__questionData.txt (inline JS in the page). It holds points[] with label D01..D12, a coarse "bucket", and a base64 PNG (96x33 grayscale) showing the exact revenue in digits.
-Steps: regex out each data:image/png;base64 string, decode to dNN.png, read the digits (view image / render pixels as ASCII with decode_digits.py). Both weeks are covered by D01-D12. Values are whole dollars, no unit conversion.
+Source: inline <script type="module"> in chart_page.html (also net/000__questionData.txt).
+It defines const {type,points} = {...}; each point has label (D01..D12), a coarse "bucket" (bar height only)
+and an "image" data-URI PNG (96x33) showing the exact revenue digits.
+Steps:
+1. Regex  "label":"(D\d+)","bucket":\d+,"image":"data:image/png;base64,([^"]+)"  -> decode base64 to D01.png..D12.png.
+2. Read each PNG visually and transcribe the 5 digits.
+3. Cross-check: bucket*5000 should approximate the value (all 12 agree within 2.5k).
+Week 1 = D01-D06, Week 2 = D07-D12 (page splits bar chart 6 per week).
