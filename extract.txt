@@ -1,4 +1,8 @@
-1. Open chart_page.html (saved render). Inline module script defines const {type,points}={...} with 12 points (D01..D12).
-2. Each point has a coarse "bucket" (bar height, decoy) and an "image" data:image/png;base64 holding the exact dollar amount as rendered digits.
-3. Decode each base64 PNG (python: re.findall(r'"label":"(D\d+)".*?base64,([^"]+)"', html); base64.b64decode) and read the digits visually (upscaled/viewed each image).
-4. Values are whole dollars (no unit scaling). Sanity check: round(value/5000) == bucket for every point.
+Source: inline JS in chart_page.html: const {type,points}={...}. Each point has label (D01..D12),
+a coarse "bucket" (bar height, decoy/approximate) and an "image" data:image/png;base64 that is
+the tooltip showing the exact revenue as digits.
+Steps:
+1. Regex  "label":"(D\d+)","bucket":\d+,"image":"data:image/png;base64,([^"]+)"  over chart_page.html.
+2. base64-decode each into a PNG (12 images; Week 1 = D01-D06, Week 2 = D07-D12).
+3. View each PNG and read the digits (values are whole USD, no unit scaling).
+4. Sanity check: bucket*~5000 approximates each value.
