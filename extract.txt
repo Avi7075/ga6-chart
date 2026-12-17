@@ -1,8 +1,5 @@
-Source: inline <script type="module"> in chart_page.html (also net/000__questionData.txt).
-It defines const {type,points} = {...}; each point has label (D01..D12), a coarse "bucket" (bar height only)
-and an "image" data-URI PNG (96x33) showing the exact revenue digits.
-Steps:
-1. Regex  "label":"(D\d+)","bucket":\d+,"image":"data:image/png;base64,([^"]+)"  -> decode base64 to D01.png..D12.png.
-2. Read each PNG visually and transcribe the 5 digits.
-3. Cross-check: bucket*5000 should approximate the value (all 12 agree within 2.5k).
-Week 1 = D01-D06, Week 2 = D07-D12 (page splits bar chart 6 per week).
+1. In chart_page.html, the inline JS `points` array has 12 entries {label:"D01".., bucket, image:"data:image/png;base64,..."}.
+2. The page shows a tooltip image with the exact revenue in digits for each point. Decode each base64 PNG:
+   re.findall(r'"label":"(D\d+)","bucket":\d+,"image":"data:image/png;base64,([^"]+)"', html) -> write PNGs.
+3. Read the digits of each PNG visually. Cross-check against bucket (bar height = bucket*13px; 25k per 65px, so value ~ bucket*5000).
+4. Bar chart shows 6 dates per week (Week 1 = D01-D06, Week 2 = D07-D12); all 12 included. Units: USD whole dollars.
