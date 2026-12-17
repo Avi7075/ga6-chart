@@ -1,4 +1,3 @@
-1. Open chart_page.html (saved render). Inline module script holds points[{label,bucket,image}] for D01..D12 (Week1=D01-D06, Week2=D07-D12).
-2. Each point's "image" is a base64 96x33 grayscale PNG showing the exact revenue as 5 digits (USD).
-3. Decode with python regex over chart_page.html, base64-decode each PNG, render as ASCII (decode_digits.py) and read the 5 digits.
-4. Cross-check: bucket*5000 is within ~3% of each value (bar height = bucket*13px, 65px = 25k).
+1. chart_page.html inline JS has const {type,points}={...}; each point has label (D01..D12), a coarse "bucket" and an "image" (base64 PNG, 96x33) which the tooltip shows as the exact revenue in digits.
+2. Decode each base64 PNG (python re + base64), then render pixels as ASCII (decode_digits.py, zlib PNG decoder) and read the 5 digits (each glyph is 5 cells wide at 3px per cell).
+3. Sanity check: value approx bucket*5000 (axis: 25k per 65px, bar height = bucket*13px).

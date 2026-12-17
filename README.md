@@ -1,3 +1,1 @@
-Bar chart "Daily revenue", assignment a11b67c7457be63478c78c67, 12 dates in two weeks.
-Exact values are in digit images embedded in the page's inline JS (tooltip images); I decoded them to ASCII and read the 5 digits each. Units are whole USD, no conversion.
-Cross-checked against bar buckets (bucket x $5,000). Digits were read visually from clear ASCII renders; re-verified in attempt 2, same results.
+Bar chart "Daily revenue", 12 dates (two weeks of 6). Exact values are embedded as digit images (tooltip images) in the page's inline JS; I decoded the PNGs to ASCII art and read the digits for D01-D12. Values are whole USD, no unit conversion. Bar heights only give rough buckets (consistent with the values within ~3%). Digit reading is by eye from ASCII art, so a misread is the only residual risk; it was done twice independently and matched earlier attempts.
